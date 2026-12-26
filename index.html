@@ -291,6 +291,19 @@ ul.guide b{color:var(--text)}
   font-size:14px;line-height:1.7;color:var(--dim)}
 .normbox ul b{color:var(--text)}
 
+/* ---------- 换手机搬记录 ---------- */
+.backupbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.backupbtns .chip{text-align:center;border-radius:12px;padding:12px 10px;min-height:46px}
+.backupbtns .chip.main{background:var(--accent);color:#fff;font-weight:700}
+.backupbtns label.chip{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.backuptext{width:100%;margin-top:10px;border:1px solid var(--border);background:var(--surface2);
+  color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;font-size:13px;
+  min-height:76px;resize:vertical;overflow-wrap:anywhere}
+.backupmsg{margin:10px 0 0;font-size:13.5px;line-height:1.65;color:var(--amber)}
+.backupmsg:empty{display:none}
+.backupconfirm{margin-top:12px;background:var(--surface2);border-radius:14px;padding:13px 14px}
+.backupconfirm p{margin:0;line-height:1.65;font-size:14.5px}
+
 /* ---------- 语言切换 / 分页排版 ---------- */
 .langbar{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin:0 0 10px}
 .wrap .langbar{padding-top:16px;margin-bottom:0}
@@ -578,7 +591,8 @@ details.guidebox[open] summary::after{transform:rotate(45deg)}
       </details>
       <details>
         <summary>换手机了，记录能带走吗？</summary>
-        <p>暂时不能，记录只在本机。换手机就重新装一个、重新开始记。</p>
+        <p>能。在旧手机进记录页，点底部「设置」→「换手机搬记录」→「导出备份文件」，把文件存好（发到自己邮箱、存网盘都行）；新手机装好、设好密码和年龄后，同样进「设置」→「换手机搬记录」→「选备份文件导入」，记录、测量、身高体重和年龄设置就全搬过来了。文件不好传时，也可以用「复制备份文字」，把那段文字发到新手机粘贴导入。</p>
+        <p>注意：备份文件里是你的全部记录，别发给别人、别存到共享相册；导入会覆盖新手机上现有的记录，导入前会先让你确认。密码不跟着搬，新手机用新设的密码就行。目前导出导入先在网页版上线，安卓安装包还是旧版、没有这个功能，装包里的记录暂时搬不出来。</p>
       </details>
     </div>
 
@@ -1012,7 +1026,90 @@ $("blocked-retry").addEventListener("click",function(){
 /* ---------- 记录页 ---------- */
 var ui={selectedDay:null,showBackfill:false,notice:"",editingId:null,confirmDeleteId:null,confirmRemoveLock:false,
   tab:"today",measureMsg:"",editingMeasureId:null,confirmDeleteMeasureId:null,
-  bodyMsg:"",editingBodyId:null,confirmDeleteBodyId:null,bodyTab:"body"};
+  bodyMsg:"",editingBodyId:null,confirmDeleteBodyId:null,bodyTab:"body",
+  backupMsg:"",backupText:""};
+/* 待确认导入的备份（只放内存，确认后才覆盖本机记录） */
+var pendingBackup=null;
+function backupCounts(d){
+  return d.records.length+" 条记录、"+d.measurements.length+" 条尺寸测量、"+
+    d.bodyMeasurements.length+" 条身高体重";
+}
+function makeBackupText(){
+  return JSON.stringify({app:"gofly",type:"gofly-backup",version:1,
+    exportedAt:new Date().toISOString(),
+    data:{records:state.records,checks:state.checks,
+      measurements:state.measurements,bodyMeasurements:state.bodyMeasurements,
+      settings:state.settings}},null,2);
+}
+/* 导入前把备份洗干净：只收认得的字段，数字查范围，密码不跟着搬 */
+function sanitizeBackup(obj){
+  if(!obj||typeof obj!=="object")return null;
+  var d=(obj.data&&typeof obj.data==="object")?obj.data:obj;
+  if(!Array.isArray(d.records)&&!Array.isArray(d.measurements)&&
+     !Array.isArray(d.bodyMeasurements))return null;
+  function num(v){return typeof v==="number"&&isFinite(v);}
+  function note(v){return typeof v==="string"?v.slice(0,200):"";}
+  var records=(Array.isArray(d.records)?d.records:[]).filter(function(r){
+    return r&&num(r.at)&&r.at>0;
+  }).map(function(r,i){
+    var sp=(r.spurts!=null&&num(r.spurts)&&Math.floor(r.spurts)===r.spurts&&
+      r.spurts>=0&&r.spurts<=999)?r.spurts:null;
+    return{id:num(r.id)?r.id:r.at+i,at:r.at,note:note(r.note),spurts:sp};
+  });
+  var measurements=(Array.isArray(d.measurements)?d.measurements:[]).filter(function(m){
+    return m&&num(m.at)&&m.at>0&&num(m.length)&&m.length>=1&&m.length<=35&&
+      num(m.width)&&m.width>=0.5&&m.width<=15;
+  }).map(function(m,i){
+    return{id:num(m.id)?m.id:m.at+i,at:m.at,
+      length:Math.round(m.length*10)/10,width:Math.round(m.width*10)/10,note:note(m.note)};
+  });
+  var bodyMeasurements=(Array.isArray(d.bodyMeasurements)?d.bodyMeasurements:[])
+    .filter(function(m){
+      return m&&num(m.at)&&m.at>0&&num(m.height)&&m.height>=80&&m.height<=250&&
+        num(m.weight)&&m.weight>=20&&m.weight<=300;
+    }).map(function(m,i){
+      return{id:num(m.id)?m.id:m.at+i,at:m.at,
+        height:Math.round(m.height*10)/10,weight:Math.round(m.weight*10)/10,note:note(m.note)};
+    });
+  var checks={};
+  if(d.checks&&typeof d.checks==="object"){
+    Object.keys(d.checks).forEach(function(k){
+      var c=d.checks[k];
+      if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&c&&typeof c==="object")
+        checks[k]={sore:!!c.sore,tired:!!c.tired,affectsLife:!!c.affectsLife};
+    });
+  }
+  var settings={maxPerDay:null,minIntervalHours:null,discreet:true,
+    age:null,birthYear:null,birthMonth:null};
+  var ds=(d.settings&&typeof d.settings==="object")?d.settings:{};
+  if([1,2,3].indexOf(ds.maxPerDay)>=0)settings.maxPerDay=ds.maxPerDay;
+  if([12,24,48,72].indexOf(ds.minIntervalHours)>=0)
+    settings.minIntervalHours=ds.minIntervalHours;
+  settings.discreet=ds.discreet!==false;
+  if(num(ds.birthYear)&&num(ds.birthMonth)){
+    var age=ageFromBirth(ds.birthYear,ds.birthMonth);
+    if(age!=null&&age>=13&&age<=120){
+      settings.birthYear=ds.birthYear;settings.birthMonth=ds.birthMonth;settings.age=age;
+    }
+  }else if(num(ds.age)&&ds.age>=13&&ds.age<=120){
+    settings.age=Math.floor(ds.age);
+  }
+  return{records:records,checks:checks,measurements:measurements,
+    bodyMeasurements:bodyMeasurements,settings:settings};
+}
+function stageBackupText(text){
+  var parsed=null;
+  try{parsed=JSON.parse(text);}catch(e){}
+  var clean=parsed?sanitizeBackup(parsed):null;
+  if(!clean){
+    pendingBackup=null;
+    ui.backupMsg="这不是 Go Fly 的备份，导入不了。检查一下文件或文字有没有复制全。";
+    renderApp();return;
+  }
+  pendingBackup=clean;
+  ui.backupMsg="备份读到了，确认一下再导入。";
+  renderApp();
+}
 var langbarHtml='<div class="langbar" role="group" aria-label="Language">'+
   '<button type="button" data-set-lang="zh">中文</button>'+
   '<button type="button" data-set-lang="en">EN</button>'+
@@ -1526,6 +1623,29 @@ function renderApp(){
        '<div class="chips"><button class="chip on" data-act="change-pin">开启应用锁</button></div>')+
   "</div></section>";
 
+  var backupHtml='<section class="blk" aria-label="换手机搬记录"><h2>换手机搬记录</h2>'+
+    '<div class="card"><p><b>现在这台手机里有 '+backupCounts(state)+'。</b></p>'+
+    '<p class="dim">换手机前先在旧手机导出备份，存好文件或复制备份文字；新手机装好、设好密码和年龄后，再在这里导入，记录就全搬过来了。备份里是你的全部记录，别发给别人。密码不跟着搬，新手机用新设的密码。</p>'+
+    '<div class="backupbtns">'+
+    '<button class="chip main" data-act="backup-export">导出备份文件</button>'+
+    '<button class="chip" data-act="backup-copy">复制备份文字</button>'+
+    '<label class="chip" for="backup-file">选备份文件导入</label>'+
+    '<button class="chip" data-act="backup-import-text">粘贴文字导入</button>'+
+    "</div>"+
+    '<input type="file" id="backup-file" accept=".json,application/json,text/plain" hidden>'+
+    '<textarea class="backuptext" id="backup-text" placeholder="复制的备份文字会显示在这里；导入时把旧手机的备份文字粘贴到这里，再点「粘贴文字导入」。">'+
+    esc(ui.backupText)+"</textarea>"+
+    (pendingBackup
+      ?'<div class="backupconfirm"><p><b>准备导入：'+backupCounts(pendingBackup)+'。</b><br>'+
+       "导入会覆盖这台手机上现有的记录，覆盖后找不回来。确认是旧手机的备份再点导入。</p>"+
+       '<div class="backupbtns">'+
+       '<button class="chip main" data-act="backup-import-confirm">确认导入，覆盖现有记录</button>'+
+       '<button class="chip" data-act="backup-import-cancel">算了，不导入</button>'+
+       "</div></div>"
+      :"")+
+    (ui.backupMsg?'<p class="backupmsg" role="status">'+esc(ui.backupMsg)+"</p>":"")+
+  "</div></section>";
+
   var medHtml='<details class="med"><summary>医学上怎么说</summary><div class="body"><ul>'+
     "<li>"+(s.discreet?"这件事":"自慰")+"是正常、常见的行为，适度不会伤身体，也不会导致视力下降、勃起功能障碍、不育或「精气耗尽」——这些都是没有证据的说法。</li>"+
     "<li>没有统一的「正常频率」：有人每天、有人每月一次、有人从不，都在正常范围内。每天甚至一天多次，本身也不被认为有害。</li>"+
@@ -1547,7 +1667,7 @@ function renderApp(){
       :'<p class="empty">还没有记录。'+term+"了就点上面记一次，或者用「补记」把之前的补上。</p>")+
   "</section>";
 
-  var footHtml='<p class="foot">记录只存在这台手机里，不联网、不上传。<br>看完点右上角「锁定」，就变回计算器。'+
+  var footHtml='<p class="foot">记录只存在这台手机里，不联网、不上传；只有你自己导出的备份文件能带走它。<br>看完点右上角「锁定」，就变回计算器。'+
   (isStandalone?"":'<br><button data-act="to-download">← 回下载页（安卓包 / 保存到桌面教程）</button>')+
   "</p>";
 
@@ -1574,7 +1694,7 @@ function renderApp(){
     panel("rhythm",ageHtml+youthHtml+safePlanHtml+rhythmHtml)+
     panel("records",summaryHtml+calSectionHtml+allHtml)+
     panel("body",bodyTabsHtml)+
-    panel("settings",ageSetHtml+lockHtml+medHtml+footHtml)+
+    panel("settings",ageSetHtml+lockHtml+backupHtml+medHtml+footHtml)+
     '<nav class="tabbar" aria-label="分页">'+
     tabBtn("today","今天",'<path d="M5 11l7-6 7 6"/><path d="M7 9.5V20h10V9.5"/>')+
     tabBtn("rhythm","节奏",'<path d="M3 12h4l2.5-6 4 12L16 12h5"/>')+
@@ -1591,7 +1711,7 @@ $("app-root").addEventListener("click",function(e){
   var btn=e.target.closest("[data-act]");if(!btn)return;
   var act=btn.dataset.act,v=btn.dataset.v,id=btn.dataset.id?Number(btn.dataset.id):null;
   var todayKey=dateKey(new Date());
-  ui.notice="";ui.measureMsg="";ui.bodyMsg="";
+  ui.notice="";ui.measureMsg="";ui.bodyMsg="";ui.backupMsg="";
   function parseMeasure(dateId,lenId,widId,noteId){
     var dv=$(dateId).value,parts=dv?dv.split("-").map(Number):[];
     var at=parts.length===3?new Date(parts[0],parts[1]-1,parts[2],12).getTime():NaN;
@@ -1744,10 +1864,81 @@ else if(act==="measure-save"){
   else if(act==="remove-lock-confirm"){
     state.pinHash=null;state.lockOff=true;save();ui.confirmRemoveLock=false;
     ui.notice="应用锁关了。";renderApp();
+  }else if(act==="backup-export"){
+    var nowD=new Date();
+    var fname="gofly-backup-"+nowD.getFullYear()+pad(nowD.getMonth()+1)+pad(nowD.getDate())+
+      "-"+pad(nowD.getHours())+pad(nowD.getMinutes())+".json";
+    try{
+      var blob=new Blob([makeBackupText()],{type:"application/json"});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement("a");
+      a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},4000);
+      ui.backupMsg="备份文件 "+fname+" 已经导出，把它存好（发到自己邮箱、存网盘都行），别发给别人。如果没看到下载，就点「复制备份文字」用文字搬。";
+    }catch(err){
+      ui.backupText=makeBackupText();
+      ui.backupMsg="这个浏览器没法直接下载文件，备份文字已经放到下面框里，长按全选复制，存到备忘录或发到自己邮箱，换手机时粘贴导入。";
+    }
+    renderApp();
+  }else if(act==="backup-copy"){
+    ui.backupText=makeBackupText();
+    var copied=false;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ui.backupText).then(function(){
+        ui.backupMsg="备份文字已经复制好了，粘贴存到备忘录或发到自己邮箱，别发给别人。换手机时在新手机粘贴导入。";
+        renderApp();
+      },function(){
+        ui.backupMsg="自动复制没成功，备份文字在下面框里，长按全选复制，存好再换手机。";
+        renderApp();
+      });
+      copied=true;
+    }
+    ui.backupMsg=copied?"正在复制备份文字…":
+      "备份文字在下面框里，长按全选复制，存到备忘录或发到自己邮箱，别发给别人。";
+    renderApp();
+  }else if(act==="backup-import-text"){
+    var txt=$("backup-text")?$("backup-text").value.trim():"";
+    if(!txt){ui.backupMsg="先把旧手机的备份文字粘贴到下面框里，再点导入。";renderApp();return;}
+    stageBackupText(txt);
+  }else if(act==="backup-import-cancel"){
+    pendingBackup=null;ui.backupMsg="好，没有导入，这台手机的记录没动。";renderApp();
+  }else if(act==="backup-import-confirm"){
+    if(!pendingBackup){ui.backupMsg="没有待导入的备份，先选文件或粘贴文字。";renderApp();return;}
+    var imp=pendingBackup;pendingBackup=null;
+    var keepAge=state.settings.age,keepBY=state.settings.birthYear,
+      keepBM=state.settings.birthMonth;
+    state.records=imp.records;state.checks=imp.checks;
+    state.measurements=imp.measurements;state.bodyMeasurements=imp.bodyMeasurements;
+    state.settings=imp.settings;
+    if(state.settings.age==null){
+      state.settings.age=keepAge;state.settings.birthYear=keepBY;
+      state.settings.birthMonth=keepBM;
+    }
+    save();
+    ui.backupText="";ui.selectedDay=todayKey;
+    ui.editingId=null;ui.editingMeasureId=null;ui.editingBodyId=null;
+    ui.confirmDeleteId=null;ui.confirmDeleteMeasureId=null;ui.confirmDeleteBodyId=null;
+    ui.backupMsg="搬好了："+backupCounts(state)+"已经在这台手机里了。去「记录」页看看对不对。";
+    renderApp();
   }else if(act==="to-download"){
     unlocked=false;show("download");
     if(location.hash)history.replaceState(null,"",location.pathname+location.search);
   }
+});
+
+/* 选备份文件导入：读文件内容后先让用户确认，不直接覆盖 */
+$("app-root").addEventListener("change",function(e){
+  if(!e.target||e.target.id!=="backup-file")return;
+  var file=e.target.files&&e.target.files[0];
+  e.target.value="";
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){stageBackupText(String(reader.result||""));};
+  reader.onerror=function(){
+    ui.backupMsg="这个文件读不了，换个方式：用「复制备份文字」在旧手机复制，再到这里粘贴导入。";
+    renderApp();
+  };
+  reader.readAsText(file);
 });
 
 /* ---------- 语言：中文 / English / 日本語 / 한국어 ---------- */
@@ -1851,6 +2042,8 @@ var I18N_ROWS=[
 ["记录页有一张「总结」卡：近 7 天 / 30 天次数、平均间隔、连续休息天数、今天身体状态、最近一次射了几股和平均股数（自己填，不给选项）、最近一次长度宽度和变化、最近身高体重和 BMI，再加一句总判断。量过两次以上，变化会自动算出来。","The log has a Summary card: counts for the last 7 / 30 days, average gap, rest streak, how your body feels today, latest and average spurts (entered by you, no presets), latest length and width and their change, latest height, weight and BMI, plus a one-line verdict. After two or more measurements, changes are calculated automatically.","記録ページの「まとめ」カードには、直近7日/30日の回数、平均間隔、連続休息日数、今日の体の状態、直近と平均の射精回数（自分で入力、選択肢なし）、直近の長さ・幅と変化、直近の身長・体重・BMI と一言の判断が出ます。2回以上量れば変化は自動計算されます。","기록 페이지의 「요약」 카드에는 최근 7일/30일 횟수, 평균 간격, 연속 휴식 일수, 오늘 몸 상태, 최근·평균 사정 줄기(직접 입력, 선택지 없음), 최근 길이·너비와 변화, 최근 키·몸무게·BMI와 한 줄 판단이 나와요. 두 번 이상 재면 변화가 자동 계산돼요."],
 ["换手机了，记录能带走吗？","Can I take records to a new phone?","機種変更したら記録は移せる？","폰을 바꾸면 기록을 옮길 수 있나요?"],
 ["暂时不能，记录只在本机。换手机就重新装一个、重新开始记。","Not for now; records stay on this device. On a new phone, install again and start fresh.","今はできません。記録はこの端末のみ。新しいスマホでは入れ直して最初から記録してください。","아직은 안 돼요. 기록은 이 기기에만 있어요. 새 폰에서는 다시 설치해 처음부터 기록하세요."],
+["能。在旧手机进记录页，点底部「设置」→「换手机搬记录」→「导出备份文件」，把文件存好（发到自己邮箱、存网盘都行）；新手机装好、设好密码和年龄后，同样进「设置」→「换手机搬记录」→「选备份文件导入」，记录、测量、身高体重和年龄设置就全搬过来了。文件不好传时，也可以用「复制备份文字」，把那段文字发到新手机粘贴导入。","Yes. On the old phone, open the log, tap Settings at the bottom, then Move records to a new phone, then Export backup file, and keep the file safe (email it to yourself or save it to cloud storage). On the new phone, after installing and setting your PIN and age, go to Settings, then Move records to a new phone, then Choose backup file to import — records, measurements, height and weight, and age settings all come over. If files are awkward, use Copy backup text and paste that text on the new phone instead.","できます。古いスマホで記録ページを開き、下部の「設定」→「機種変更で記録を移す」→「バックアップファイルを書き出す」でファイルを保存（自分宛てメールやクラウドへ）。新しいスマホでインストールし、パスワードと年齢を設定したら、「設定」→「機種変更で記録を移す」→「バックアップファイルを選んで読み込む」で、記録・測定・身長体重・年齢設定がすべて移ります。ファイルが面倒なら「バックアップ文字をコピー」して新しいスマホに貼り付けてもOKです。","돼요. 옛 폰에서 기록 페이지를 열고 아래 「설정」→「폰 바꿀 때 기록 옮기기」→「백업 파일 내보내기」로 파일을 잘 보관하세요(내 메일이나 클라우드에). 새 폰에 설치하고 비밀번호와 나이를 정한 뒤 「설정」→「폰 바꿀 때 기록 옮기기」→「백업 파일 골라 가져오기」를 누르면 기록·측정·키몸무게·나이 설정이 전부 옮겨져요. 파일이 번거로우면 「백업 글자 복사」로 복사해 새 폰에 붙여넣어 가져와도 돼요."],
+["注意：备份文件里是你的全部记录，别发给别人、别存到共享相册；导入会覆盖新手机上现有的记录，导入前会先让你确认。密码不跟着搬，新手机用新设的密码就行。目前导出导入先在网页版上线，安卓安装包还是旧版、没有这个功能，装包里的记录暂时搬不出来。","Note: the backup file holds all your records — do not send it to anyone or save it to a shared album. Importing overwrites records already on the new phone, and you will be asked to confirm first. Your PIN does not move; use the new PIN you set. Export and import are in the web version first; the Android installer is still the older version without this feature, so records inside the installed package cannot be moved out yet.","注意：バックアップファイルには全記録が入っています。他人に送ったり共有アルバムに保存したりしないで。読み込むと新しいスマホの既存記録は上書きされ、事前に確認が出ます。パスワードは移らないので、新しく設定したものを使ってください。書き出し・読み込みはまずウェブ版で、Android インストーラーは旧版のためこの機能はなく、インストール済みパッケージ内の記録はまだ移せません。","주의: 백업 파일에는 모든 기록이 들어 있어요. 남에게 보내거나 공유 앨범에 저장하지 마세요. 가져오면 새 폰의 기존 기록을 덮어쓰고, 먼저 확인을 물어봐요. 비밀번호는 옮겨지지 않으니 새로 정한 비밀번호를 쓰세요. 내보내기·가져오기는 먼저 웹 버전에 있고, 안드로이드 설치 파일은 아직 구버전이라 이 기능이 없어 설치된 앱 안의 기록은 아직 옮길 수 없어요."],
 ["适度就好，别有负担","Moderation is fine — no burden","ほどほどで大丈夫、負担にしないで","적당히 하면 돼요, 부담 갖지 마세요"],
 ["睡眠、学习和运动","sleep, study and exercise","睡眠・勉強・運動","수면·공부·운동"],
 ["今天","Today","今日","오늘"],
@@ -2339,6 +2532,39 @@ I18N_ROWS.push(
 ["请输入你的出生年月：比如 2007 年 6 月出生，就输 200706，再按「=」。","Please enter your birth year and month — for example, if you were born in June 2007, type 200706, then press =.","生年月を入力してください。例えば2007年6月生まれなら 200706 と入力して「=」を押してください。","출생 연월을 입력해 주세요. 예를 들어 2007년 6월생이면 200706 을 입력하고 「=」를 누르세요."],
 ["输错了：出生年月要输 6 位，比如 2007 年 6 月出生就输 200706，再按「=」。","That was not right: enter 6 digits for your birth year and month — for example, born in June 2007, type 200706, then press =.","入力が違います。生年月は6桁で、例えば2007年6月生まれなら 200706 と入力して「=」を押してください。","잘못 입력했어요. 출생 연월은 6자리로, 예를 들어 2007년 6월생이면 200706 을 입력하고 「=」를 누르세요."],
 ["重新填写年龄","Re-enter age","年齢を入力し直す","나이 다시 입력"]
+);
+I18N_ROWS.push(
+["换手机搬记录","Move records to a new phone","機種変更で記録を移す","폰 바꿀 때 기록 옮기기"],
+["现在这台手机里有","On this phone now: ","このスマホには今","지금 이 폰에는 "],
+["条记录","records","件の記録","개 기록"],
+["条尺寸测量","size measurements","件のサイズ測定","개 크기 측정"],
+["条身高体重","height & weight entries","件の身長・体重","개 키·몸무게"],
+["换手机前先在旧手机导出备份，存好文件或复制备份文字；新手机装好、设好密码和年龄后，再在这里导入，记录就全搬过来了。备份里是你的全部记录，别发给别人。密码不跟着搬，新手机用新设的密码。","Before switching phones, export a backup on the old phone and keep the file or copy the backup text. On the new phone, after installing and setting your PIN and age, import it here and all records come over. The backup holds all your records — do not send it to anyone. Your PIN does not move; use the new PIN you set.","機種変更前に古いスマホでバックアップを書き出し、ファイルを保存するか文字をコピーしてください。新しいスマホでインストールし、パスワードと年齢を設定したら、ここで読み込むと記録がすべて移ります。バックアップには全記録が入っているので他人に送らないで。パスワードは移らないので新しく設定したものを使ってください。","폰을 바꾸기 전에 옛 폰에서 백업을 내보내 파일을 보관하거나 백업 글자를 복사하세요. 새 폰에 설치하고 비밀번호와 나이를 정한 뒤 여기서 가져오면 기록이 전부 옮겨져요. 백업에는 모든 기록이 들어 있으니 남에게 보내지 마세요. 비밀번호는 옮겨지지 않으니 새로 정한 비밀번호를 쓰세요."],
+["导出备份文件","Export backup file","バックアップファイルを書き出す","백업 파일 내보내기"],
+["复制备份文字","Copy backup text","バックアップ文字をコピー","백업 글자 복사"],
+["选备份文件导入","Choose backup file to import","バックアップファイルを選んで読み込む","백업 파일 골라 가져오기"],
+["粘贴文字导入","Paste text to import","文字を貼り付けて読み込む","글자 붙여넣어 가져오기"],
+["复制的备份文字会显示在这里；导入时把旧手机的备份文字粘贴到这里，再点「粘贴文字导入」。","Copied backup text appears here. To import, paste the old phone's backup text here, then tap Paste text to import.","コピーしたバックアップ文字はここに表示されます。読み込むときは古いスマホのバックアップ文字をここに貼り付けて「文字を貼り付けて読み込む」をタップ。","복사한 백업 글자가 여기 보여요. 가져올 때는 옛 폰의 백업 글자를 여기 붙여넣고 「글자 붙여넣어 가져오기」를 누르세요."],
+["准备导入：","Ready to import: ","読み込む準備：","가져올 준비: "],
+["导入会覆盖这台手机上现有的记录，覆盖后找不回来。确认是旧手机的备份再点导入。","Importing overwrites the records already on this phone, and overwritten records cannot be recovered. Make sure this is the old phone's backup before importing.","読み込むとこのスマホの既存記録は上書きされ、戻せません。古いスマホのバックアップだと確認してから読み込んでください。","가져오면 이 폰의 기존 기록을 덮어쓰고 되돌릴 수 없어요. 옛 폰 백업이 맞는지 확인하고 가져오세요."],
+["确认导入，覆盖现有记录","Import and overwrite current records","読み込んで既存記録を上書き","가져와서 기존 기록 덮어쓰기"],
+["算了，不导入","Never mind, do not import","やめておく、読み込まない","그만둘래요, 가져오지 않기"],
+["记录只存在这台手机里，不联网、不上传；只有你自己导出的备份文件能带走它。","Records live only on this phone, offline, never uploaded; only a backup file you export yourself can carry them away.","記録はこのスマホの中だけにあり、オフラインでアップロードされません。持ち出せるのは自分で書き出したバックアップファイルだけです。","기록은 이 폰에만 있고 오프라인이며 업로드되지 않아요. 직접 내보낸 백업 파일로만 가져갈 수 있어요."],
+["这不是 Go Fly 的备份，导入不了。检查一下文件或文字有没有复制全。","This is not a Go Fly backup, so it cannot be imported. Check that the file or text was copied in full.","これは Go Fly のバックアップではないので読み込めません。ファイルや文字が全部コピーできているか確認してください。","이건 Go Fly 백업이 아니라 가져올 수 없어요. 파일이나 글자가 전부 복사됐는지 확인하세요."],
+["备份读到了，确认一下再导入。","Backup read. Please confirm before importing.","バックアップを読みました。確認してから読み込んでください。","백업을 읽었어요. 확인하고 가져오세요."],
+["备份文件","Backup file ","バックアップファイル","백업 파일 "],
+["已经导出，把它存好（发到自己邮箱、存网盘都行），别发给别人。如果没看到下载，就点「复制备份文字」用文字搬。","exported. Keep it safe (email it to yourself or save it to cloud storage) and do not send it to anyone. If you do not see the download, use Copy backup text instead.","を書き出しました。大切に保存し（自分宛てメールやクラウドへ）、他人に送らないで。ダウンロードが見当たらなければ「バックアップ文字をコピー」を使ってください。","을(를) 내보냈어요. 잘 보관하고(내 메일이나 클라우드에) 남에게 보내지 마세요. 다운로드가 안 보이면 「백업 글자 복사」를 쓰세요."],
+["这个浏览器没法直接下载文件，备份文字已经放到下面框里，长按全选复制，存到备忘录或发到自己邮箱，换手机时粘贴导入。","This browser cannot download the file directly. The backup text is in the box below — long-press to select all and copy it, save it in notes or email it to yourself, then paste it on the new phone to import.","このブラウザではファイルを直接ダウンロードできません。バックアップ文字は下の欄にあるので、長押しで全選択してコピーし、メモに保存するか自分宛てにメールして、新しいスマホで貼り付けて読み込んでください。","이 브라우저는 파일을 바로 다운로드할 수 없어요. 백업 글자가 아래 칸에 있으니 길게 눌러 전체 선택해 복사하고 메모에 저장하거나 내 메일로 보낸 뒤, 새 폰에 붙여넣어 가져오세요."],
+["备份文字已经复制好了，粘贴存到备忘录或发到自己邮箱，别发给别人。换手机时在新手机粘贴导入。","Backup text copied. Paste it into notes or email it to yourself; do not send it to anyone. On the new phone, paste it to import.","バックアップ文字をコピーしました。メモに貼るか自分宛てにメールして、他人に送らないで。新しいスマホで貼り付けて読み込んでください。","백업 글자를 복사했어요. 메모에 붙이거나 내 메일로 보내고 남에게 보내지 마세요. 새 폰에 붙여넣어 가져오세요."],
+["自动复制没成功，备份文字在下面框里，长按全选复制，存好再换手机。","Auto-copy failed. The backup text is in the box below — long-press to select all, copy it, and keep it safe before switching phones.","自動コピーに失敗しました。バックアップ文字は下の欄にあるので、長押しで全選択してコピーし、保存してから機種変更してください。","자동 복사에 실패했어요. 백업 글자가 아래 칸에 있으니 길게 눌러 전체 선택해 복사하고 보관한 뒤 폰을 바꾸세요."],
+["正在复制备份文字…","Copying backup text…","バックアップ文字をコピー中…","백업 글자 복사 중…"],
+["备份文字在下面框里，长按全选复制，存到备忘录或发到自己邮箱，别发给别人。","The backup text is in the box below. Long-press to select all and copy it, save it in notes or email it to yourself, and do not send it to anyone.","バックアップ文字は下の欄にあります。長押しで全選択してコピーし、メモに保存するか自分宛てにメールして、他人に送らないで。","백업 글자가 아래 칸에 있어요. 길게 눌러 전체 선택해 복사하고 메모에 저장하거나 내 메일로 보내세요. 남에게 보내지 마세요."],
+["先把旧手机的备份文字粘贴到下面框里，再点导入。","Paste the old phone's backup text into the box below first, then tap import.","まず古いスマホのバックアップ文字を下の欄に貼り付けてから読み込んでください。","먼저 옛 폰의 백업 글자를 아래 칸에 붙여넣고 가져오기를 누르세요."],
+["好，没有导入，这台手机的记录没动。","OK, nothing was imported and this phone's records are untouched.","わかりました。読み込んでおらず、このスマホの記録はそのままです。","좋아요, 가져오지 않았고 이 폰 기록은 그대로예요."],
+["没有待导入的备份，先选文件或粘贴文字。","No backup is waiting to import. Choose a file or paste text first.","読み込むバックアップがありません。まずファイルを選ぶか文字を貼り付けてください。","가져올 백업이 없어요. 먼저 파일을 고르거나 글자를 붙여넣으세요."],
+["搬好了：","Moved: ","移行できました：","옮겼어요: "],
+["已经在这台手机里了。去「记录」页看看对不对。","are now on this phone. Check the Records tab to make sure everything looks right.","がこのスマホに入りました。「記録」タブで確認してください。","이(가) 이 폰에 들어왔어요. 「기록」 탭에서 맞는지 확인하세요."],
+["这个文件读不了，换个方式：用「复制备份文字」在旧手机复制，再到这里粘贴导入。","This file cannot be read. Try another way: use Copy backup text on the old phone, then paste it here to import.","このファイルは読めません。別の方法で：古いスマホで「バックアップ文字をコピー」し、ここに貼り付けて読み込んでください。","이 파일은 읽을 수 없어요. 다른 방법으로: 옛 폰에서 「백업 글자 복사」로 복사해 여기 붙여넣어 가져오세요."]
 );
 var curLang="zh";
 try{
