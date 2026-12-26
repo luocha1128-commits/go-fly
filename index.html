@@ -837,9 +837,9 @@ document.addEventListener("visibilitychange",function(){
 
 /* ---------- 计算器 ---------- */
 var calc={mode:"locked",display:"0",expr:"",acc:null,op:null,waiting:false,typed:"",setupFirst:null,fails:0,lockUntil:0,ageReturn:false};
-var AGE_PLACEHOLDER="__.______";
-var AGE_HINT="请输入你的年龄：按「年龄.出生年月」输，比如 19 岁、2007 年 6 月出生，就输 19.200706，再按「=」。";
-var AGE_ERROR="输错了：年龄要和出生年月对得上。按「年龄.出生年月」再输一次，比如 19.200706，再按「=」。";
+var AGE_PLACEHOLDER="______";
+var AGE_HINT="请输入你的出生年月：比如 2007 年 6 月出生，就输 200706，再按「=」。";
+var AGE_ERROR="输错了：出生年月要输 6 位，比如 2007 年 6 月出生就输 200706，再按「=」。";
 function ageHint(){return AGE_HINT+(calc.ageReturn?"不想改按 AC 返回。":"");}
 function fmtNum(n){if(!isFinite(n))return"错误";return String(parseFloat(n.toPrecision(10)));}
 function compute(a,b,op){if(op==="+")return a+b;if(op==="−")return a-b;
@@ -855,7 +855,7 @@ function calcRender(msg){
 function calcShake(){var el=$("calc-display");el.classList.remove("shake");
   void el.offsetWidth;el.classList.add("shake");}
 function clearAll(){calc.display=calc.mode==="age"?AGE_PLACEHOLDER:"0";
-  calc.expr=calc.mode==="age"?"年龄.出生年月":"";
+  calc.expr=calc.mode==="age"?"出生年月":"";
   calc.acc=null;calc.op=null;calc.waiting=false;calc.typed="";}
 function acKey(){
   /* 重新填写时不想改：占位状态再按 AC 就回记录页，不把人卡在计算器里。 */
@@ -876,7 +876,7 @@ function inputDigit(d){
   if(calc.mode==="age"){
     /* 占位或输错 ✕ 后，直接打数字就重新开始，不用先按 AC。 */
     if(calc.display===AGE_PLACEHOLDER||calc.display==="✕")calc.display=d;
-    else if(calc.display.length<10)calc.display+=d;
+    else if(calc.display.length<6)calc.display+=d;
     calc.typed=calc.display;calcRender(ageHint());return;
   }
   if(calc.waiting||calc.display==="0"||calc.display==="错误"){
@@ -887,11 +887,7 @@ function inputDigit(d){
   calcRender(calc.mode==="locked"?"":undefined);
 }
 function inputDot(){
-  if(calc.mode==="age"){
-    if(calc.display!==AGE_PLACEHOLDER&&calc.display!=="✕"&&calc.display.indexOf(".")<0)
-      calc.display+=".";
-    calc.typed=calc.display;calcRender(ageHint());return;
-  }
+  if(calc.mode==="age"){calcRender(ageHint());return;}
   if(calc.waiting||calc.display==="错误"){calc.display="0.";calc.typed="";calc.waiting=false;}
   else if(calc.display.indexOf(".")<0){calc.display+=".";calc.typed="";}
   calcRender(calc.mode==="locked"?"":undefined);
@@ -921,20 +917,18 @@ function chooseOp(next){
   calc.acc=base;calc.op=next;calc.expr=fmtNum(base)+" "+next;
   calc.waiting=true;calc.typed="";calcRender();
 }
-/* 年龄在计算器里填：年龄.出生年月，比如 19.200706 按「=」。
-   年龄和出生年月差 2 岁以内都认（生日没到、虚岁），不卡人；对不上只显示 ✕，打数字直接重输。
+/* 出生年月在计算器里填：直接输 6 位，比如 2007 年 6 月出生就输 200706 按「=」，
+   年龄自己算，不用先输年龄。月份没补 0（20076）也认，不卡人；
+   输错只显示 ✕，打数字直接重输。
    算出来 12 岁及以下，直接显示「该应用不适合你使用」，可点重新输入改错。 */
 function submitAge(){
   function ageError(){calcShake();calc.display="✕";calc.typed="";calcRender(AGE_ERROR);}
-  var m=/^(\d{1,3})\.(\d{4})(\d{2})?$/.exec(calc.display);
+  var m=/^(\d{4})(\d{1,2})$/.exec(calc.display);
   if(!m){ageError();return;}
-  var entered=parseInt(m[1],10),by=parseInt(m[2],10),
-      bm=m[3]!=null?parseInt(m[3],10):null,nowYear=new Date().getFullYear();
-  if(entered>120||by<1900||by>nowYear||(bm!=null&&(bm<1||bm>12))){ageError();return;}
-  var computed=bm!=null?ageFromBirth(by,bm):nowYear-by;
-  if(computed==null||computed<0||computed>120||Math.abs(entered-computed)>2){
-    ageError();return;
-  }
+  var by=parseInt(m[1],10),bm=parseInt(m[2],10),nowYear=new Date().getFullYear();
+  if(by<1900||by>nowYear||bm<1||bm>12){ageError();return;}
+  var computed=ageFromBirth(by,bm);
+  if(computed==null||computed<0||computed>120){ageError();return;}
   if(computed<13){calc.ageReturn=false;clearAll();show("blocked");return;}
   state.settings.age=computed;state.settings.birthYear=by;state.settings.birthMonth=bm;
   save();calc.ageReturn=false;unlocked=true;renderApp();show("app");
@@ -1511,7 +1505,7 @@ function renderApp(){
   var ageSetHtml='<section class="blk" aria-label="年龄"><h2>年龄</h2><div class="card">'+
     (s.age!=null
       ?"<p><b>"+s.age+" 岁</b>"+(band?" · "+band.title:"")+"</p>"+
-       '<p class="dim">建议会按这个年龄自动调整。填错了可以重新填：在计算器里输 年龄.出生年月（比如 19.200706）按「=」；不想改按 AC 返回。</p>'
+       '<p class="dim">建议会按这个年龄自动调整。填错了可以重新填：在计算器里填出生年月（比如 200706）按「=」；不想改按 AC 返回。</p>'
       :'<p class="dim">还没填年龄。</p>')+
     '<div class="chips"><button class="chip" data-act="refill-age">重新填写年龄</button></div>'+
   "</div></section>";
@@ -2338,12 +2332,12 @@ I18N_ROWS.push(
 ["频率下降很常见，没有应该几次；以舒服、不累、不影响睡眠为准。","Lower frequency is common and there is no should-be number. Go by comfort, not feeling tired, and undisturbed sleep.","頻度が下がるのはよくあることで、あるべき回数はありません。快適で疲れず、睡眠を邪魔しないことを基準に。","빈도가 줄어드는 건 흔하고 정해진 횟수는 없어요. 편하고 피곤하지 않고 수면을 방해하지 않는 게 기준이에요."],
 ["勃起变化可能和血液循环、用药有关；持续困难或明显变化去看医生，不要自行停药或加药。","Erection changes may relate to circulation or medication. For persistent difficulty or obvious change, see a doctor; do not stop or add medication yourself.","勃起の変化は血液循環や薬と関係する場合があります。持続的な困難や明らかな変化は医師へ、自分で薬を止めたり増やしたりしないで。","발기 변화는 혈액순환이나 약과 관련될 수 있어요. 어려움이 계속되거나 눈에 띄게 변하면 병원에 가고 혼자 약을 끊거나 늘리지 마세요."],
 ["保持运动和体检，关注前列腺和排尿情况；排尿痛、血尿或硬块及时就医。","Keep exercising and getting checkups, and watch prostate and urination. Seek care promptly for painful urination, blood in urine or a lump.","運動と健診を続け、前立腺と排尿に注意。排尿痛・血尿・しこりは早めに受診を。","운동과 검진을 계속하고 전립선과 배뇨를 살피세요. 배뇨 통증·혈뇨·혹은 바로 진료받으세요."],
-["建议会按这个年龄自动调整。填错了可以重新填：在计算器里输","Advice adjusts automatically for this age. If it is wrong, enter it again: on the calculator type ","アドバイスはこの年齢に合わせて自動調整されます。間違えたら入力し直せます。計算機で","조언은 이 나이에 맞춰 자동으로 바뀌어요. 잘못 입력했으면 다시 입력하세요. 계산기에서 "],
-["年龄.出生年月","age.birth year-month","年齢.生年月","나이.출생 연월"],
+["建议会按这个年龄自动调整。填错了可以重新填：在计算器里填","Advice adjusts automatically for this age. If it is wrong, enter it again: on the calculator enter ","アドバイスはこの年齢に合わせて自動調整されます。間違えたら入力し直せます。計算機で","조언은 이 나이에 맞춰 자동으로 바뀌어요. 잘못 입력했으면 다시 입력하세요. 계산기에서 "],
+["出生年月","your birth year-month","生年月","출생 연월"],
 ["不想改按 AC 返回","press AC to go back without changing","変えたくないときは AC で戻る","바꾸지 않으려면 AC를 눌러 돌아가기"],
 ["还没填年龄。","Age not entered yet.","年齢はまだ入力されていません。","아직 나이를 입력하지 않았어요."],
-["请输入你的年龄：按「年龄.出生年月」输，比如 19 岁、2007 年 6 月出生，就输 19.200706，再按「=」。","Please enter your age as age.birth year-month — for example, if you are 19 and were born in June 2007, type 19.200706, then press =.","年齢を入力してください。「年齢.生年月」の形で、例えば19歳・2007年6月生まれなら 19.200706 と入力して「=」を押してください。","나이를 입력해 주세요. 「나이.출생 연월」 형식으로, 예를 들어 19세이고 2007년 6월생이면 19.200706 을 입력하고 「=」를 누르세요."],
-["输错了：年龄要和出生年月对得上。按「年龄.出生年月」再输一次，比如 19.200706，再按「=」。","That did not match: your age and birth year-month must line up. Enter age.birth year-month again, for example 19.200706, then press =.","入力が合いません。年齢と生年月が一致する必要があります。「年齢.生年月」で、例えば 19.200706 ともう一度入力して「=」を押してください。","맞지 않아요. 나이와 출생 연월이 맞아야 해요. 「나이.출생 연월」 형식으로, 예를 들어 19.200706 을 다시 입력하고 「=」를 누르세요."],
+["请输入你的出生年月：比如 2007 年 6 月出生，就输 200706，再按「=」。","Please enter your birth year and month — for example, if you were born in June 2007, type 200706, then press =.","生年月を入力してください。例えば2007年6月生まれなら 200706 と入力して「=」を押してください。","출생 연월을 입력해 주세요. 예를 들어 2007년 6월생이면 200706 을 입력하고 「=」를 누르세요."],
+["输错了：出生年月要输 6 位，比如 2007 年 6 月出生就输 200706，再按「=」。","That was not right: enter 6 digits for your birth year and month — for example, born in June 2007, type 200706, then press =.","入力が違います。生年月は6桁で、例えば2007年6月生まれなら 200706 と入力して「=」を押してください。","잘못 입력했어요. 출생 연월은 6자리로, 예를 들어 2007년 6월생이면 200706 을 입력하고 「=」를 누르세요."],
 ["重新填写年龄","Re-enter age","年齢を入力し直す","나이 다시 입력"]
 );
 var curLang="zh";
