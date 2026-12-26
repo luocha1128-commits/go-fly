@@ -180,7 +180,7 @@ ul.recs li{background:var(--surface);border:1px solid var(--border);border-radiu
 .recrow .plane{width:20px;height:20px;color:var(--accent);flex:none}
 .recrow .grow{flex:1;min-width:0}
 .recrow .when{font-weight:600}
-.recrow .note2{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recrow .note2{font-size:13px;color:var(--dim);line-height:1.55;overflow-wrap:anywhere}
 .smallbtn{background:var(--surface2);border-radius:999px;padding:8px 13px;font-size:13.5px;min-height:36px}
 .smallbtn.danger{background:var(--rose);color:#fff;font-weight:650}
 .editform{display:flex;flex-direction:column;gap:10px}
@@ -222,6 +222,52 @@ details.med ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap
 details.med a{color:var(--accent)}
 .foot{margin-top:34px;text-align:center;font-size:12.5px;color:var(--dim);line-height:1.9}
 .foot button{color:var(--dim);text-decoration:underline;min-height:36px;padding:6px 10px}
+
+/* ---------- 年龄 / 测量 / 总结 ---------- */
+.upd{background:var(--surface);border:1px solid var(--border);border-radius:26px;
+  padding:24px 22px;margin:0 0 16px}
+.upd h2{margin:0;font-size:21px}
+.upd .sub{margin:5px 0 0;color:var(--dim);font-size:14px;line-height:1.6}
+.upd ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:13px}
+.upd li{display:flex;gap:12px;line-height:1.65;font-size:15px;color:var(--dim)}
+.upd li b{color:var(--text)}
+.upd .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:1px}
+label.field{display:block;font-size:13px;color:var(--dim)}
+label.field input{width:100%;margin-top:5px;border:1px solid var(--border);background:var(--surface2);
+  color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;min-height:44px}
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.savebtn{width:100%;margin-top:12px;background:var(--accent);color:#fff;border-radius:999px;
+  padding:13px;font-weight:700;font-size:15.5px}
+.agerow{display:flex;gap:10px;align-items:flex-end}
+.agerow label.field{flex:1}
+.agerow .savebtn{width:auto;margin-top:0;padding:12px 24px;flex:none}
+.oneline{margin:14px 0 0;background:var(--surface2);border-radius:14px;padding:12px 14px;
+  line-height:1.7;font-size:14.5px}
+.formmsg{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:var(--amber)}
+.formmsg:empty{display:none}
+.sumrows{margin-top:2px}
+.sumrow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding:9px 0;border-bottom:1px solid var(--border);font-size:14.5px;line-height:1.55}
+.sumrow:last-child{border-bottom:0;padding-bottom:2px}
+.sumrow span{color:var(--dim);flex:none}
+.sumrow b{text-align:right;font-variant-numeric:tabular-nums}
+.latestm{display:flex;gap:22px;flex-wrap:wrap}
+.latestm .v{font-size:30px;font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums}
+.latestm .v small{font-size:14px;font-weight:500;color:var(--dim)}
+.latestm .l{font-size:12.5px;color:var(--dim);margin-top:3px}
+.chartbox{margin-top:12px;background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:14px 14px 8px}
+.chartbox h3{margin:0;font-size:14px;display:flex;justify-content:space-between;gap:12px}
+.chartbox svg{width:100%;height:auto;display:block}
+.chartcap{margin:8px 2px 0;font-size:12.5px;line-height:1.6;color:var(--dim)}
+details.guidebox{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+details.guidebox summary{cursor:pointer;font-weight:650;font-size:14.5px;min-height:32px;
+  display:flex;align-items:center}
+ul.guide{margin:6px 0 2px;padding-left:20px;display:flex;flex-direction:column;gap:7px;
+  font-size:14px;line-height:1.7;color:var(--dim)}
+ul.guide b{color:var(--text)}
+.dup{color:var(--mint);font-weight:650}.ddown{color:var(--amber);font-weight:650}
 </style>
 </head>
 <body>
@@ -234,7 +280,7 @@ details.med a{color:var(--accent)}
       <h1>Go Fly</h1>
       <p class="tag">表面是<b>计算器</b>，里面是你的私密记录。<br />谁看都是计算器，只有你知道。</p>
       <div class="feats">
-        <span>计算器伪装</span><span>密码应用锁</span><span>一键记录</span><span>节制提醒</span>
+        <span>计算器伪装</span><span>密码应用锁</span><span>一键记录</span><span>节制提醒</span><span>尺寸变化曲线</span><span>自动总结</span>
       </div>
     </header>
 
@@ -286,6 +332,18 @@ details.med a{color:var(--accent)}
       <p class="note"><b>小提醒：</b>保存到桌面之后再开始记。网页版的记录存在 Safari 里，别清 Safari 的网站数据，清了记录会一起没。</p>
     </section>
 
+    <section class="upd" aria-label="新功能方案">
+      <h2>新方案：年龄 · 尺寸 · 总结</h2>
+      <p class="sub">刚做好的，先在网页版上线，点开就能试。</p>
+      <ul>
+        <li><span class="n">1</span><div><b>设置年龄，不限年龄</b><br />填几岁都行，不会锁任何功能，只用来让提醒更贴合你；不填也能用。</div></li>
+        <li><span class="n">2</span><div><b>量长度和宽度</b><br />手动填厘米，统一在状态相近时量。一周最多量一次，别天天量。</div></li>
+        <li><span class="n">3</span><div><b>记录变化</b><br />每次保存日期，自动画长度、宽度两条曲线，还会算和上次、第一次差了多少。</div></li>
+        <li><span class="n">4</span><div><b>自动总结</b><br />本周几次、平均间隔、身体状态、尺寸变化，最后一句话告诉你节奏稳不稳。</div></li>
+      </ul>
+      <p class="note"><b>注意：</b>新功能先在<b>网页版</b>里，安卓安装包还是上一版。年龄和测量记录也只存在你自己手机里，不联网。</p>
+    </section>
+
     <div class="faq">
       <details>
         <summary>打开为什么是计算器？</summary>
@@ -302,6 +360,19 @@ details.med a{color:var(--accent)}
       <details>
         <summary>节制提醒按什么标准？安全次数是多少？</summary>
         <p>里面有一套现成方案：<b>一天最多 1 次</b>是安全线，<b>隔天 1 次、一周 3–4 次</b>更稳。今天 2 次会提醒收尾，3 次以上会强提醒先停、休息睡觉；连续多天高频、或者酸痛疲惫影响作息，也会劝你降下来。医学上没有统一的「安全次数」，这条线是帮你节制的参考，不是身体的硬上限。</p>
+      </details>
+      <details>
+        <summary>几次以后会伤身体？</summary>
+        <p><b>没有这个数字。</b>医学上不存在「到了第几次就开始伤身体」这条线，一天多次本身也不被认为有害；上面的安全线和 3 次强提醒，是怕摩擦酸痛和拖乱作息，不是说第 3 次身体就坏了，偶尔超了也不会一下出问题。</p>
+        <p>真正会伤的是：动作太粗暴、摩擦太久，把皮肤磨得酸痛、红肿甚至破皮；已经酸痛了还硬来；熬夜硬撑、挤占睡眠和学习；想停却停不下来。出现酸痛、红肿、破皮、排尿不适就先停，休息一两天一般能恢复；超过两三天不退、有伤口、排尿痛，就去看医生。判断标准不是次数，是身体信号和生活有没有被挤占。</p>
+      </details>
+      <details>
+        <summary>长度和宽度怎么量？年龄有限制吗？</summary>
+        <p>进到记录页就有「长度和宽度记录」：统一在完全勃起、状态相近时量，长度用直尺贴上侧、从根部轻压到顶端，宽度量最宽处的左右直径，都填厘米。保存后会自动画变化曲线、和上次比差多少。<b>年龄没有限制</b>，填几岁都不会锁功能，只用来让总结和提醒更贴合你——比如还在发育期就提醒别和成人数据比、别天天量；不填年龄也能正常用。</p>
+      </details>
+      <details>
+        <summary>总结会看什么？</summary>
+        <p>记录页有一张「总结」卡：近 7 天 / 30 天次数、平均间隔、连续休息天数、今天身体状态、最近一次长度宽度和变化，再加一句总判断。量过两次以上，尺寸变化会自动算出来。</p>
       </details>
       <details>
         <summary>换手机了，记录能带走吗？</summary>
@@ -366,16 +437,19 @@ var isFile=location.protocol==="file:";
 var isStandalone=isFile||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 
 /* ---------- 本地数据（只存这台手机） ---------- */
-function defaultState(){return{pinHash:null,lockOff:false,records:[],checks:{},
-  settings:{maxPerDay:null,minIntervalHours:null,discreet:true}};}
+function defaultState(){return{pinHash:null,lockOff:false,records:[],checks:{},measurements:[],
+  settings:{maxPerDay:null,minIntervalHours:null,discreet:true,age:null}};}
 var state=defaultState();
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);
   state.pinHash=p.pinHash||null;state.lockOff=!!p.lockOff;
   state.records=Array.isArray(p.records)?p.records:[];
   state.checks=p.checks||{};
+  state.measurements=Array.isArray(p.measurements)?p.measurements.filter(function(m){
+    return m&&isFinite(m.at)&&isFinite(m.length)&&isFinite(m.width);}):[];
   if(p.settings)state.settings={maxPerDay:p.settings.maxPerDay!=null?p.settings.maxPerDay:null,
     minIntervalHours:p.settings.minIntervalHours!=null?p.settings.minIntervalHours:null,
-    discreet:p.settings.discreet!==false};
+    discreet:p.settings.discreet!==false,
+    age:p.settings.age!=null&&isFinite(p.settings.age)?p.settings.age:null};
 }}catch(e){}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
 function hashPin(pin){var h1=0x811c9dc5,h2=0x01000193,s="gofly:"+pin+":fly";
@@ -400,6 +474,49 @@ function toLocalInput(ts){var d=new Date(ts);
   return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes());}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){
   return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmtCm(n){return Number(n).toFixed(1)+" cm";}
+function deltaText(d){if(Math.abs(d)<0.05)return"没变";
+  return (d>0?"+":"")+d.toFixed(1)+" cm";}
+function ageAdvice(age){
+  if(age==null)return["还没填年龄","不限年龄，填了总结会按你的年龄给提醒；不填也能正常用，功能一个不少。"];
+  if(age<13)return["还在发育早期","身体还没开始或刚开始发育，尺寸本来就会变，不要和任何人比。记录以养成健康习惯为主，有担心就找家长或医生聊聊。"];
+  if(age<18)return["青春期发育中","长度和宽度还会慢慢变，一两个月量一次看趋势就够，别天天量，也别拿网上的成人数据跟自己比——那不是你这个阶段的标准。酸痛、不舒服就先停。"];
+  if(age<30)return["发育基本定型","尺寸小幅上下多半是状态和测量误差，0.5 cm 以内很常见。一月量一次看趋势就行，别被单次数字影响心情。"];
+  if(age<50)return["尺寸基本稳定","这个阶段更值得关注的是睡眠、运动和勃起硬度。尺寸明显变化、或硬度持续变差，去看医生比自己量更管用。"];
+  return["关注整体健康","尺寸和勃起状态的变化可能和血液循环、用药有关。明显变化或持续勃起困难，建议去看医生，别自己扛。"];
+}
+function miniChart(measures,key,color,label){
+  var W=520,H=168,pl=44,pr=18,pt=16,pb=30;
+  var vals=measures.map(function(m){return m[key];});
+  var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+  var padY=Math.max(0.5,(mx-mn)*0.3);mn-=padY;mx+=padY;
+  var t0=measures[0].at,t1=measures[measures.length-1].at;
+  function X(m,i){return measures.length===1||t1===t0?(pl+W-pr)/2
+    :pl+(m.at-t0)/(t1-t0)*(W-pl-pr);}
+  function Y(v){return pt+(mx-v)/(mx-mn)*(H-pt-pb);}
+  var grid="",i,gv,gy;
+  for(i=0;i<3;i++){gv=mn+(mx-mn)*i/2;gy=Y(gv);
+    grid+='<line x1="'+pl+'" y1="'+gy.toFixed(1)+'" x2="'+(W-pr)+'" y2="'+gy.toFixed(1)+
+      '" stroke="var(--border)" stroke-width="1"/>'+
+      '<text x="'+(pl-6)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="var(--dim)">'+
+      gv.toFixed(1)+"</text>";}
+  var pts=measures.map(function(m,i){return X(m,i).toFixed(1)+","+Y(m[key]).toFixed(1);}).join(" ");
+  var dots=measures.map(function(m,i){
+    return '<circle cx="'+X(m,i).toFixed(1)+'" cy="'+Y(m[key]).toFixed(1)+'" r="4.5" fill="'+color+'">'+
+      "<title>"+fmtDay(dateKey(new Date(m.at)))+" · "+fmtCm(m[key])+"</title></circle>";}).join("");
+  var first=fmtDay(dateKey(new Date(t0))),lastD=fmtDay(dateKey(new Date(t1)));
+  return '<div class="chartbox"><h3><span>'+label+'变化</span><span style="color:'+color+'">最近 '+
+    fmtCm(vals[vals.length-1])+'</span></h3>'+
+    '<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+label+"变化曲线，最近 "+fmtCm(vals[vals.length-1])+'">'+
+    grid+
+    (measures.length>1?'<polyline points="'+pts+'" fill="none" stroke="'+color+
+      '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>':"")+
+    dots+
+    '<text x="'+pl+'" y="'+(H-8)+'" font-size="11" fill="var(--dim)">'+first+"</text>"+
+    (measures.length>1?'<text x="'+(W-pr)+'" y="'+(H-8)+'" text-anchor="end" font-size="11" fill="var(--dim)">'+
+      lastD+"</text>":"")+
+    "</svg></div>";
+}
 
 /* ---------- 视图切换 ---------- */
 var unlocked=false;
@@ -547,7 +664,8 @@ function equals(){
 })();
 
 /* ---------- 记录页 ---------- */
-var ui={selectedDay:null,showBackfill:false,notice:"",editingId:null,confirmDeleteId:null,confirmRemoveLock:false};
+var ui={selectedDay:null,showBackfill:false,notice:"",editingId:null,confirmDeleteId:null,confirmRemoveLock:false,
+  ageMsg:"",measureMsg:"",editingMeasureId:null,confirmDeleteMeasureId:null};
 var PLANE='<svg class="plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" transform="rotate(45 12 12)"/></svg>';
 var LOCK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor"/></svg>';
 
@@ -650,6 +768,120 @@ function renderApp(){
   var selRecs=(byDay[ui.selectedDay]||[]).slice().sort(function(a,b){return b.at-a.at;});
   var lockOn=!!state.pinHash;
 
+  /* ----- 年龄 / 测量 / 总结 ----- */
+  var measures=(state.measurements||[]).slice().sort(function(a,b){return a.at-b.at;});
+  var measuresDesc=measures.slice().reverse();
+  var latestM=measures.length?measures[measures.length-1]:null;
+  var firstM=measures.length?measures[0]:null;
+  var prevM=measures.length>1?measures[measures.length-2]:null;
+  var daysSinceMeasure=latestM?Math.floor((now-latestM.at)/DAY):null;
+  var advice=ageAdvice(s.age);
+  function measureRow(m){
+    var idx=measures.indexOf(m),prev=idx>0?measures[idx-1]:null;
+    if(ui.editingMeasureId===m.id){
+      return '<li><div class="editform">'+
+        '<label>日期<input type="date" id="me-date" max="'+todayKey+'" value="'+dateKey(new Date(m.at))+'"></label>'+
+        '<label>长度（cm）<input type="number" id="me-length" step="0.1" inputmode="decimal" value="'+m.length+'"></label>'+
+        '<label>宽度（cm）<input type="number" id="me-width" step="0.1" inputmode="decimal" value="'+m.width+'"></label>'+
+        '<label>备注（可空）<input id="me-note" value="'+esc(m.note||"")+'"></label>'+
+        '<div class="row"><button class="save2" data-act="measure-edit-save" data-id="'+m.id+'">保存</button>'+
+        '<button class="cancel2" data-act="measure-edit-cancel">取消</button></div></div></li>';
+    }
+    var btns=ui.confirmDeleteMeasureId===m.id
+      ?'<button class="smallbtn danger" data-act="measure-del-confirm" data-id="'+m.id+'">确认删</button>'+
+       '<button class="smallbtn" data-act="measure-del-cancel">算了</button>'
+      :'<button class="smallbtn" data-act="measure-edit" data-id="'+m.id+'">编辑</button>'+
+       '<button class="smallbtn" data-act="measure-del" data-id="'+m.id+'">删除</button>';
+    var delta=prev
+      ?'比上次 长度 <span class="'+(m.length-prev.length>0.04?"dup":m.length-prev.length<-0.04?"ddown":"")+'">'+
+        deltaText(m.length-prev.length)+'</span> · 宽度 '+deltaText(m.width-prev.width)
+      :"第一次记录";
+    return '<li><div class="recrow">'+PLANE+'<div class="grow"><div class="when">'+
+      fmtDay(dateKey(new Date(m.at)))+" · 长 "+fmtCm(m.length)+" · 宽 "+fmtCm(m.width)+"</div>"+
+      '<div class="note2">'+delta+(m.note?" · "+esc(m.note):"")+"</div>"+
+      "</div>"+btns+"</div></li>";
+  }
+  var rhythmWord=(check.sore||check.affectsLife)?"先休息":todayCount>=3?"今天已经超线了"
+    :todayCount===2?"今天该收尾了":last7>=5?"这周有点密":"节奏稳";
+  var bodyWord=check.sore?"有点酸痛，先养一养":check.affectsLife?"有点影响作息，先收一收"
+    :check.tired?"有点累，睡觉优先":"没报不适";
+  var measureWord=!latestM?"还没量过，想量时记第一次"
+    :measures.length===1?"已量 1 次（长 "+fmtCm(latestM.length)+"、宽 "+fmtCm(latestM.width)+"），再量一次就能看变化"
+    :"最近长 "+fmtCm(latestM.length)+"、宽 "+fmtCm(latestM.width)+"，比第一次长度 "+
+      deltaText(latestM.length-firstM.length)+"、宽度 "+deltaText(latestM.width-firstM.width);
+  var summaryLine="这周 "+last7+" 次，"+rhythmWord+"；身体"+bodyWord+"；尺寸"+measureWord+"。"+
+    (s.age!=null?advice[0]+"，"+(s.age<18?"别天天量、别和成人比。":"一月量一次看趋势就够。")
+      :"填上年龄，总结还能按年龄提醒你。");
+  function sumRow(k,v){return '<div class="sumrow"><span>'+k+"</span><b>"+v+"</b></div>";}
+  var summaryHtml=
+  '<section class="blk" aria-label="总结"><h2>总结</h2>'+
+    '<p class="hint">次数、身体、尺寸放一起看，一句话说清。</p>'+
+    '<div class="card"><div class="sumrows">'+
+    sumRow("近 7 天 / 30 天",last7+" 次 / "+inDays(30)+" 次")+
+    sumRow("平均间隔",avgGapH==null?"记满两次就能算"
+      :avgGapH>=24?(avgGapH/24).toFixed(1)+" 天":Math.round(avgGapH)+" 小时")+
+    sumRow("连续休息",restStreak+" 天")+
+    sumRow("今天判断",verdict[1])+
+    sumRow("年龄",s.age!=null?s.age+" 岁 · "+advice[0]:"没填（不限年龄）")+
+    sumRow("最近测量",latestM?fmtDay(dateKey(new Date(latestM.at)))+" · 长 "+
+      fmtCm(latestM.length)+" · 宽 "+fmtCm(latestM.width):"还没记录")+
+    sumRow("尺寸变化",measures.length>1?"长度 "+deltaText(latestM.length-firstM.length)+
+      " · 宽度 "+deltaText(latestM.width-firstM.width)+"（共 "+measures.length+" 次）"
+      :measures.length===1?"再记一次就能比":"量第一次后开始算")+
+    sumRow("下次测量",!latestM?"想量时量第一次"
+      :daysSinceMeasure<7?"不用急，满一周再量"
+      :daysSinceMeasure<30?"可以量了，一月一次看趋势":"可以更新一次了")+
+    "</div>"+
+    '<p class="oneline"><b>一句话：</b>'+esc(summaryLine)+"</p>"+
+    "</div></section>";
+
+  var ageHtml=
+  '<section class="blk" aria-label="年龄设置"><h2>年龄设置</h2>'+
+    '<p class="hint">不限年龄，填几岁都不会锁功能；只用来让总结和提醒更贴合你。不填也能用。</p>'+
+    '<div class="card"><div class="agerow">'+
+    '<label class="field">你的年龄（岁）<input id="age-input" type="number" inputmode="numeric" '+
+    'min="1" max="150" placeholder="比如 19" value="'+(s.age!=null?s.age:"")+'"></label>'+
+    '<button class="savebtn" data-act="save-age">保存年龄</button></div>'+
+    '<p class="oneline"><b>'+advice[0]+"</b><br>"+advice[1]+"</p>"+
+    (s.age!=null?'<div class="chips"><button class="chip" data-act="clear-age">清除年龄</button></div>':"")+
+    '<p class="formmsg" role="status">'+esc(ui.ageMsg)+"</p>"+
+    "</div></section>";
+
+  var measureHtml=
+  '<section class="blk" aria-label="长度和宽度记录"><h2>长度和宽度记录</h2>'+
+    '<p class="hint">统一在完全勃起、状态相近时量，填厘米。一周最多量一次，一月一次看趋势最准。</p>'+
+    '<div class="card">'+
+    (latestM
+      ?'<div class="latestm"><div><div class="v">'+latestM.length.toFixed(1)+"<small> cm</small></div>"+
+       '<div class="l">最近长度 · '+fmtDay(dateKey(new Date(latestM.at)))+"</div></div>"+
+       '<div><div class="v">'+latestM.width.toFixed(1)+"<small> cm</small></div>"+
+       '<div class="l">最近宽度'+(prevM?" · 比上次长 "+deltaText(latestM.length-prevM.length):"")+"</div></div></div>"
+      :'<p>还没量过。量好第一次填下面，以后每次保存，变化会自动算、曲线会自动画。</p>')+
+    '<div class="fieldgrid">'+
+    '<label class="field">长度（cm）<input id="m-length" type="number" step="0.1" inputmode="decimal" placeholder="比如 14.5"></label>'+
+    '<label class="field">宽度（cm）<input id="m-width" type="number" step="0.1" inputmode="decimal" placeholder="比如 3.8"></label>'+
+    '<label class="field">日期<input id="m-date" type="date" max="'+todayKey+'" value="'+todayKey+'"></label>'+
+    '<label class="field">备注（可空）<input id="m-note" placeholder="比如：早上量的"></label>'+
+    "</div>"+
+    '<button class="savebtn" data-act="measure-save">保存这次测量</button>'+
+    '<p class="formmsg" role="status">'+esc(ui.measureMsg)+"</p>"+
+    '<details class="guidebox"><summary>怎么量才准</summary><ul class="guide">'+
+    "<li><b>长度：</b>完全勃起时，直尺贴上侧，从根部（耻骨处轻压）量到顶端，尺子别弯、别使劲压。</li>"+
+    "<li><b>宽度：</b>量最宽处的左右直径。注意别把围度（绕一圈的周长）混填进来，以后都用同一种量法。</li>"+
+    "<li><b>统一条件：</b>同一状态、差不多时间、室温别太冷。疲软和勃起不能比，只记勃起的。</li>"+
+    "<li><b>别天天量：</b>0.5 cm 以内的上下多半是误差和状态差异，不是真的变了。一周最多一次，一月一次看趋势。</li>"+
+    "<li><b>不舒服就停：</b>量的时候别挤别掰，酸痛就别量了，先休息。</li>"+
+    "</ul></details>"+
+    "</div>"+
+    (measures.length
+      ?miniChart(measures,"length","var(--accent)","长度")+
+       miniChart(measures,"width","var(--mint)","宽度")+
+       '<p class="chartcap">曲线纵轴会自动缩放，小波动看起来会显眼；0.5 cm 以内先当测量误差，别焦虑。'+
+       (measures.length===1?"再记一次，曲线就能连起来看变化了。":"")+"</p>"+
+       '<ul class="recs">'+measuresDesc.map(measureRow).join("")+"</ul>"
+      :"")+
+  "</section>";
+
   var html=
   '<section class="today" aria-label="今日状态"><div class="stars"></div>'+
     '<div class="top"><div><div class="brand"><b>GO FLY</b> · '+fmtDay(todayKey)+"</div>"+
@@ -684,6 +916,8 @@ function renderApp(){
     .map(function(x){return '<div class="stat"><b>'+x[1]+"</b><span>"+x[0]+"</span></div>";}).join("")+
   "</section>"+
 
+  summaryHtml+
+
   '<section class="blk" aria-label="最近五周"><h2>最近五周</h2><div class="cal">'+calHtml+"</div>"+
     '<p class="dayline">'+(ui.selectedDay===todayKey?"今天":fmtDay(ui.selectedDay))+" · "+selRecs.length+" 次</p>"+
     (selRecs.length?'<ul class="recs">'+selRecs.map(recRow).join("")+"</ul>"
@@ -717,7 +951,14 @@ function renderApp(){
       '" data-act="apply-steady">更稳一点 · 隔天 1 次</button>'+
     "</div>"+
     '<p class="week">医学上没有统一的「安全次数」，这条线是帮你节制的参考，不是身体的硬上限；超了也不用自责，下一天降回来就行。</p>'+
+    '<p class="oneline"><b>几次以后会伤身体？没有这个数字。</b><br>'+
+    "医学上不存在「到了第几次就开始伤身体」这条线：一天 1 次是节制参考、3 次以上强提醒，是怕你摩擦酸痛和拖乱作息，不是说第 3 次身体就坏了，偶尔超了也不会一下出问题。"+
+    "<br><b>真正会伤的是这些：</b>动作太粗暴、摩擦太久，把皮肤磨得酸痛、红肿甚至破皮；已经酸痛了还硬来；熬夜硬撑、挤占睡眠和学习；想停却停不下来。"+
+    "<br><b>出现这些就先停：</b>酸痛、红肿、破皮、排尿不适。休息一两天一般能恢复；超过两三天不退、有伤口、排尿痛，就去看医生，别自己扛。"+
+    "<br>记住判断标准不是次数，是<b>身体信号</b>和<b>生活有没有被挤占</b>。</p>"+
     "</div></section>"+
+
+  ageHtml+measureHtml+
 
   '<section class="blk" aria-label="我的节奏"><h2>我的节奏（自己定）</h2>'+
     '<p class="hint">医学上没有统一标准，这里的上限是你给自己的节制目标。</p>'+
@@ -749,7 +990,8 @@ function renderApp(){
   '<details class="med"><summary>医学上怎么说</summary><div class="body"><ul>'+
     "<li>"+(s.discreet?"这件事":"自慰")+"是正常、常见的行为，适度不会伤身体，也不会导致视力下降、勃起功能障碍、不育或「精气耗尽」——这些都是没有证据的说法。</li>"+
     "<li>没有统一的「正常频率」：有人每天、有人每月一次、有人从不，都在正常范围内。每天甚至一天多次，本身也不被认为有害。</li>"+
-    "<li>真正需要注意的是：动作太粗暴造成皮肤摩擦、酸痛或轻微肿胀（通常一两天恢复）；以及它开始挤占睡眠、学习和正常安排、想停却停不下来。</li>"+
+    "<li>所以「几次以后会伤身体」没有答案：不存在到了某个次数就开始伤的门槛。真正会伤的是动作太粗暴造成皮肤摩擦、酸痛、红肿甚至破皮（通常一两天恢复），已经酸痛还硬来，以及它开始挤占睡眠、学习和正常安排、想停却停不下来。</li>"+
+    "<li>尺寸也一样：个体差异很大，没有「应该多长」的及格线，量是为了看自己的变化，不是和别人比。0.5 cm 以内的上下多半是测量误差。</li>"+
     "<li>小提示：洗手、动作温柔、别熬夜硬撑；如果酸痛超过两三天不退、或出现伤口/排尿不适，去看医生，别自己扛。</li>"+
     "<li>这里的判断是帮你节制的参考，不是医疗诊断。</li></ul>"+
     '<p style="color:var(--dim);margin:12px 0 4px">来源：</p>'+
@@ -775,7 +1017,17 @@ $("app-root").addEventListener("click",function(e){
   var btn=e.target.closest("[data-act]");if(!btn)return;
   var act=btn.dataset.act,v=btn.dataset.v,id=btn.dataset.id?Number(btn.dataset.id):null;
   var todayKey=dateKey(new Date());
-  ui.notice="";
+  ui.notice="";ui.ageMsg="";ui.measureMsg="";
+  function parseMeasure(dateId,lenId,widId,noteId){
+    var dv=$(dateId).value,parts=dv?dv.split("-").map(Number):[];
+    var at=parts.length===3?new Date(parts[0],parts[1]-1,parts[2],12).getTime():NaN;
+    var len=parseFloat($(lenId).value),wid=parseFloat($(widId).value);
+    if(!isFinite(at)||dv>todayKey)return{err:"日期没填对，也不能填未来的日子。"};
+    if(!(len>=1&&len<=35))return{err:"长度填厘米，比如 14.5；如果量出来是毫米，先除以 10 再填。"};
+    if(!(wid>=0.5&&wid<=15))return{err:"宽度填厘米，比如 3.8；注意别把绕一圈的围度填进来。"};
+    return{at:at,length:Math.round(len*10)/10,width:Math.round(wid*10)/10,
+      note:$(noteId).value.trim()};
+  }
   if(act==="record"){
     state.records.push({id:Date.now(),at:Date.now(),note:""});save();
     ui.selectedDay=todayKey;ui.notice="记下了。";renderApp();
@@ -798,6 +1050,41 @@ $("app-root").addEventListener("click",function(e){
   }else if(act==="set-max"){state.settings.maxPerDay=v===""?null:Number(v);save();renderApp();}
   else if(act==="set-interval"){state.settings.minIntervalHours=v===""?null:Number(v);save();renderApp();}
   else if(act==="discreet"){state.settings.discreet=!state.settings.discreet;save();renderApp();}
+  else if(act==="save-age"){
+    var age=parseInt($("age-input").value,10);
+    if(!(age>=1&&age<=150)){ui.ageMsg="年龄填 1–150 的整数就行，不限年龄，填几岁都不会锁功能。";renderApp();return;}
+    state.settings.age=age;save();
+    ui.ageMsg="年龄存好了："+age+" 岁。总结会按这个年龄给你提醒。";renderApp();
+  }else if(act==="clear-age"){
+    state.settings.age=null;save();ui.ageMsg="年龄清除了，不填也能正常用。";renderApp();
+  }else if(act==="measure-save"){
+    var pm=parseMeasure("m-date","m-length","m-width","m-note");
+    if(pm.err){ui.measureMsg=pm.err;renderApp();return;}
+    var sameDay=null;
+    state.measurements.forEach(function(m){
+      if(dateKey(new Date(m.at))===dateKey(new Date(pm.at)))sameDay=m;});
+    if(sameDay){sameDay.length=pm.length;sameDay.width=pm.width;sameDay.note=pm.note;
+      ui.measureMsg="这天已经有一条，帮你更新成最新的了：长 "+fmtCm(pm.length)+"、宽 "+fmtCm(pm.width)+"。";}
+    else{state.measurements.push({id:Date.now(),at:pm.at,length:pm.length,width:pm.width,note:pm.note});
+      ui.measureMsg="记下了：长 "+fmtCm(pm.length)+"、宽 "+fmtCm(pm.width)+"。曲线和总结已经更新，一周后再量下一次。";}
+    save();renderApp();
+  }else if(act==="measure-edit"){ui.editingMeasureId=id;ui.confirmDeleteMeasureId=null;renderApp();}
+  else if(act==="measure-edit-cancel"){ui.editingMeasureId=null;renderApp();}
+  else if(act==="measure-edit-save"){
+    var em=parseMeasure("me-date","me-length","me-width","me-note");
+    if(em.err){ui.measureMsg=em.err;renderApp();return;}
+    var clash=state.measurements.some(function(m){return m.id!==id&&
+      dateKey(new Date(m.at))===dateKey(new Date(em.at));});
+    if(clash){ui.measureMsg="那天已经有一条测量了，换个日期，或者先删掉那条。";renderApp();return;}
+    state.measurements.forEach(function(m){if(m.id===id){
+      m.at=em.at;m.length=em.length;m.width=em.width;m.note=em.note;}});
+    save();ui.editingMeasureId=null;ui.measureMsg="测量改好了，曲线和总结已更新。";renderApp();
+  }else if(act==="measure-del"){ui.confirmDeleteMeasureId=id;renderApp();}
+  else if(act==="measure-del-cancel"){ui.confirmDeleteMeasureId=null;renderApp();}
+  else if(act==="measure-del-confirm"){
+    state.measurements=state.measurements.filter(function(m){return m.id!==id;});save();
+    ui.confirmDeleteMeasureId=null;ui.measureMsg="这条测量删掉了。";renderApp();
+  }
   else if(act==="edit"){ui.editingId=id;ui.confirmDeleteId=null;renderApp();}
   else if(act==="edit-cancel"){ui.editingId=null;renderApp();}
   else if(act==="edit-save"){
