@@ -137,7 +137,13 @@ button{border:0;background:none;color:inherit}
 .verdict .vt{font-weight:700;display:flex;align-items:center;gap:8px}
 .verdict .dot{width:10px;height:10px;border-radius:50%;flex:none}
 .verdict p{margin:5px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,.78)}
-.today .actions{display:flex;gap:12px;margin-top:18px}
+.today .spurts{margin-top:16px}
+.today .spurts label{display:block;font-size:13px;color:rgba(255,255,255,.7)}
+.today .spurts input{width:100%;margin-top:5px;border:0;border-radius:12px;padding:11px 12px;
+  font:inherit;min-height:44px;background:rgba(255,255,255,.15);color:#fff;color-scheme:dark}
+.today .spurts input::placeholder{color:rgba(255,255,255,.45)}
+.today .spurts .spurtshint{margin:6px 0 0;font-size:12.5px;line-height:1.55;color:rgba(255,255,255,.55)}
+.today .actions{display:flex;gap:12px;margin-top:14px}
 .recbtn{flex:1;background:var(--accent);color:#fff;border-radius:999px;padding:14px;
   font-size:16px;font-weight:700;box-shadow:0 8px 18px rgba(255,122,69,.35)}
 .ghostbtn{background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:14px 20px;font-weight:600}
@@ -311,7 +317,7 @@ ul.guide b{color:var(--text)}
       <h1>Go Fly</h1>
       <p class="tag">表面是<b>计算器</b>，里面是你的私密记录。<br />谁看都是计算器，只有你知道。</p>
       <div class="feats">
-        <span>计算器伪装</span><span>密码应用锁</span><span>一键记录</span><span>节制提醒</span><span>尺寸变化曲线</span><span>身高体重 · BMI</span><span>自动总结</span>
+        <span>计算器伪装</span><span>密码应用锁</span><span>一键记录</span><span>射了几股自己填</span><span>节制提醒</span><span>尺寸变化曲线</span><span>身高体重 · BMI</span><span>自动总结</span>
       </div>
     </header>
 
@@ -364,7 +370,7 @@ ul.guide b{color:var(--text)}
     </section>
 
     <section class="upd" aria-label="新功能方案">
-      <h2>新方案：13 岁以下劝退关闭 · 身高体重</h2>
+      <h2>新方案：13 岁以下劝退关闭 · 身高体重 · 股数自填</h2>
       <p class="sub">刚做好的，先在网页版上线，点开就能试。</p>
       <ul>
         <li><span class="n">1</span><div><b>年龄太低，直接劝退关闭</b><br />填年龄时未满 13 岁，先弹一次确认防填错；确认后直接关闭，这个设备再打开链接也只会看到劝退页，进不去记录页，本机记录一并清掉。13 岁及以上正常用，18 岁以下自动开启青少年建议。</div></li>
@@ -372,8 +378,9 @@ ul.guide b{color:var(--text)}
         <li><span class="n">3</span><div><b>身高体重也是生理因素，一起记</b><br />填身高（cm）、体重（kg），自动算 BMI，保存日期、画身高和体重两条变化曲线，和年龄、尺寸一起进总结。一个月记一次就够，别天天称。</div></li>
         <li><span class="n">4</span><div><b>BMI 分年龄看，不乱下结论</b><br />成年人按国内常用范围看（18.5–23.9 为正常范围）；13–17 岁还在长身体，不能套成年标准，只看自己的变化趋势，担心就找校医或医生。也不拿身高体重去推测长度——高矮胖瘦和长度没有简单换算，别攀比、别焦虑。</div></li>
         <li><span class="n">5</span><div><b>长度宽度、总结照旧</b><br />手动填厘米、变化曲线、自动总结都在；总结里现在还会带上身高体重和 BMI 的变化。</div></li>
+        <li><span class="n">6</span><div><b>射了几股，自己填</b><br />不给选项让你选，每次记录时自己填数字（没数清就留空），补记和编辑里也能填。总结里会看最近一次和平均股数。股数多少没有标准，不用比、不用追求多。</div></li>
       </ul>
-      <p class="note"><b>注意：</b>新方案先在<b>网页版</b>里，安卓安装包还是上一版（没有 13 岁以下关闭和身高体重）。年龄、身高体重和测量记录都只存在你自己手机里，不联网。</p>
+      <p class="note"><b>注意：</b>新方案先在<b>网页版</b>里，安卓安装包还是上一版（没有 13 岁以下关闭、身高体重和股数自填）。年龄、股数、身高体重和测量记录都只存在你自己手机里，不联网。</p>
     </section>
 
     <div class="faq">
@@ -423,7 +430,7 @@ ul.guide b{color:var(--text)}
       </details>
       <details>
         <summary>总结会看什么？</summary>
-        <p>记录页有一张「总结」卡：近 7 天 / 30 天次数、平均间隔、连续休息天数、今天身体状态、最近一次长度宽度和变化、最近身高体重和 BMI，再加一句总判断。量过两次以上，变化会自动算出来。</p>
+        <p>记录页有一张「总结」卡：近 7 天 / 30 天次数、平均间隔、连续休息天数、今天身体状态、最近一次射了几股和平均股数（自己填，不给选项）、最近一次长度宽度和变化、最近身高体重和 BMI，再加一句总判断。量过两次以上，变化会自动算出来。</p>
       </details>
       <details>
         <summary>换手机了，记录能带走吗？</summary>
@@ -560,6 +567,16 @@ function toLocalInput(ts){var d=new Date(ts);
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){
   return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function fmtCm(n){return Number(n).toFixed(1)+" cm";}
+/* 射了几股：不给选项，自己填整数；留空 = 这次没记 */
+function parseSpurts(raw){
+  var v=String(raw==null?"":raw).trim();
+  if(v==="")return{value:null};
+  if(!/^\d+$/.test(v))return{err:"股数自己填整数，比如 3；没数清就留空。"};
+  var n=parseInt(v,10);
+  if(n>999)return{err:"股数填得太大了，检查一下；没数清就留空。"};
+  return{value:n};
+}
+function hasSpurts(r){return r&&r.spurts!=null&&isFinite(r.spurts);}
 function deltaText(d){if(Math.abs(d)<0.05)return"没变";
   return (d>0?"+":"")+d.toFixed(1)+" cm";}
 function deltaUnit(d,unit){if(Math.abs(d)<0.05)return"没变";
@@ -862,6 +879,7 @@ function renderApp(){
     if(ui.editingId===r.id){
       return '<li><div class="editform">'+
         '<label>时间<input type="datetime-local" id="edit-time" value="'+toLocalInput(r.at)+'"></label>'+
+        '<label>射了几股（自己填，可空）<input type="number" id="edit-spurts" min="0" step="1" inputmode="numeric" placeholder="比如 3" value="'+(hasSpurts(r)?r.spurts:"")+'"></label>'+
         '<label>备注（可空）<input id="edit-note" value="'+esc(r.note||"")+'"></label>'+
         '<div class="row"><button class="save2" data-act="edit-save" data-id="'+r.id+'">保存</button>'+
         '<button class="cancel2" data-act="edit-cancel">取消</button></div></div></li>';
@@ -871,9 +889,12 @@ function renderApp(){
        '<button class="smallbtn" data-act="del-cancel">算了</button>'
       :'<button class="smallbtn" data-act="edit" data-id="'+r.id+'">编辑</button>'+
        '<button class="smallbtn" data-act="del" data-id="'+r.id+'">删除</button>';
+    var recMeta=[];
+    if(hasSpurts(r))recMeta.push("射了 "+r.spurts+" 股");
+    if(r.note)recMeta.push(r.note);
     return '<li><div class="recrow">'+PLANE+'<div class="grow"><div class="when">'+
       fmtDay(dateKey(new Date(r.at)))+" "+fmtTime(r.at)+"</div>"+
-      (r.note?'<div class="note2">'+esc(r.note)+"</div>":"")+
+      (recMeta.length?'<div class="note2">'+esc(recMeta.join(" · "))+"</div>":"")+
       "</div>"+btns+"</div></li>";
   }
   function chips(name,options,current){
@@ -981,9 +1002,16 @@ function renderApp(){
     :"身高 "+latestB.height.toFixed(1)+" cm（比第一次 "+deltaUnit(latestB.height-firstB.height,"cm")+
       "）、体重 "+latestB.weight.toFixed(1)+" kg（"+deltaUnit(latestB.weight-firstB.weight,"kg")+
       "）、BMI "+latestBmi.toFixed(1)+"（"+bmiNote[0]+"）";
+  var spurtRecs=records.filter(hasSpurts);
+  var latestSpurt=spurtRecs.length?spurtRecs[0]:null;
+  var avgSpurts=spurtRecs.length
+    ?spurtRecs.reduce(function(a,r){return a+r.spurts;},0)/spurtRecs.length:null;
+  var spurtWord=!latestSpurt?"还没填，想记时自己填数字，没数清就留空"
+    :"最近一次 "+latestSpurt.spurts+" 股，平均 "+avgSpurts.toFixed(1)+" 股（填了 "+
+      spurtRecs.length+" 次），多少没有标准，不用追求多";
   var summaryLine="这周 "+last7+" 次，"+(isMinor?(todayCount>=2?"今天先停、休息睡觉"
       :last7>=4?"这周有点密，休息几天":"不追求次数，睡眠学习优先"):rhythmWord)+
-    "；身体"+bodyWord+"；尺寸"+measureWord+"；身高体重"+physWord+"。"+
+    "；身体"+bodyWord+"；股数"+spurtWord+"；尺寸"+measureWord+"；身高体重"+physWord+"。"+
     (s.age!=null?advice[0]+"，"+(isMinor?"一两个月量一次、别和成年平均比，还在发育；身高体重一月记一次，别节食。":"一月量一次看趋势就够。")
       :"填上年龄，总结还能按年龄提醒你（18 岁以下会开启青少年建议，BMI 也分年龄看）。");
   function sumRow(k,v){return '<div class="sumrow"><span>'+k+"</span><b>"+v+"</b></div>";}
@@ -996,6 +1024,10 @@ function renderApp(){
       :avgGapH>=24?(avgGapH/24).toFixed(1)+" 天":Math.round(avgGapH)+" 小时")+
     sumRow("连续休息",restStreak+" 天")+
     sumRow("今天判断",verdict[1])+
+    sumRow("最近股数",latestSpurt?fmtDay(dateKey(new Date(latestSpurt.at)))+" · 射了 "+
+      latestSpurt.spurts+" 股":"还没填（自己填，可空）")+
+    sumRow("平均股数",avgSpurts==null?"填了以后自动算"
+      :avgSpurts.toFixed(1)+" 股（共填 "+spurtRecs.length+" 次）")+
     sumRow("年龄",s.age!=null?s.age+" 岁 · "+advice[0]:"没填（13 岁及以上正常用）")+
     sumRow("最近测量",latestM?fmtDay(dateKey(new Date(latestM.at)))+" · 长 "+
       fmtCm(latestM.length)+" · 宽 "+fmtCm(latestM.width):"还没记录")+
@@ -1205,12 +1237,16 @@ function renderApp(){
     '<div class="lab">距上次'+(last?"（"+fmtTime(last)+"）":"")+"</div></div></div>"+
     '<div class="verdict"><div class="vt"><span class="dot" style="background:'+verdict[0]+'"></span>'+
     verdict[1]+"</div><p>"+verdict[2]+"</p><p>"+verdict[3]+"</p></div>"+
+    '<div class="spurts"><label>这次射了几股（自己填，可空）'+
+    '<input type="number" id="rec-spurts" min="0" step="1" inputmode="numeric" placeholder="比如 3"></label>'+
+    '<p class="spurtshint">不给选项，自己填数字；没数清就留空。股数多少没有标准，不用比、不用追求多。</p></div>'+
     '<div class="actions"><button class="recbtn" data-act="record">'+
     (s.discreet?"✈ 记录一次起飞":"记录一次")+"</button>"+
     '<button class="ghostbtn" data-act="backfill-toggle" aria-expanded="'+ui.showBackfill+'">补记</button></div>'+
     (ui.showBackfill
       ?'<div class="backfill"><label>什么时候<input type="datetime-local" id="bf-time" value="'+
         toLocalInput(now)+'"></label>'+
+        '<label>射了几股（自己填，可空）<input type="number" id="bf-spurts" min="0" step="1" inputmode="numeric" placeholder="比如 3"></label>'+
         '<label>备注（可空）<input id="bf-note" placeholder="比如：睡前"></label>'+
         '<button class="save" data-act="backfill-save">保存补记</button></div>'
       :"")+
@@ -1323,14 +1359,20 @@ $("app-root").addEventListener("click",function(e){
       note:$(noteId).value.trim()};
   }
   if(act==="record"){
-    state.records.push({id:Date.now(),at:Date.now(),note:""});save();
-    ui.selectedDay=todayKey;ui.notice="记下了。";renderApp();
+    var ps=parseSpurts($("rec-spurts")?$("rec-spurts").value:"");
+    if(ps.err){ui.notice=ps.err;renderApp();return;}
+    state.records.push({id:Date.now(),at:Date.now(),note:"",spurts:ps.value});save();
+    ui.selectedDay=todayKey;
+    ui.notice=ps.value==null?"记下了。":"记下了，这次射了 "+ps.value+" 股。";renderApp();
   }else if(act==="backfill-toggle"){ui.showBackfill=!ui.showBackfill;renderApp();}
   else if(act==="backfill-save"){
     var t=new Date($("bf-time").value).getTime();
     if(!isFinite(t)){ui.notice="时间没填对。";renderApp();return;}
-    state.records.push({id:Date.now(),at:t,note:$("bf-note").value.trim()});save();
-    ui.showBackfill=false;ui.selectedDay=dateKey(new Date(t));ui.notice="补记好了。";renderApp();
+    var bs=parseSpurts($("bf-spurts")?$("bf-spurts").value:"");
+    if(bs.err){ui.notice=bs.err;renderApp();return;}
+    state.records.push({id:Date.now(),at:t,note:$("bf-note").value.trim(),spurts:bs.value});save();
+    ui.showBackfill=false;ui.selectedDay=dateKey(new Date(t));
+    ui.notice=bs.value==null?"补记好了。":"补记好了，那次射了 "+bs.value+" 股。";renderApp();
   }else if(act==="check"){
     var c=state.checks[todayKey]||{sore:false,tired:false,affectsLife:false};
     c[v]=!c[v];state.checks[todayKey]=c;save();renderApp();
@@ -1425,7 +1467,9 @@ $("app-root").addEventListener("click",function(e){
   else if(act==="edit-save"){
     var t2=new Date($("edit-time").value).getTime();
     if(!isFinite(t2)){ui.notice="时间没填对。";renderApp();return;}
-    state.records.forEach(function(r){if(r.id===id){r.at=t2;r.note=$("edit-note").value.trim();}});
+    var es=parseSpurts($("edit-spurts")?$("edit-spurts").value:"");
+    if(es.err){ui.notice=es.err;renderApp();return;}
+    state.records.forEach(function(r){if(r.id===id){r.at=t2;r.note=$("edit-note").value.trim();r.spurts=es.value;}});
     save();ui.editingId=null;ui.notice="改好了。";renderApp();
   }else if(act==="del"){ui.confirmDeleteId=id;renderApp();}
   else if(act==="del-cancel"){ui.confirmDeleteId=null;renderApp();}
