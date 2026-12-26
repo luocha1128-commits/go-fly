@@ -200,6 +200,21 @@ ul.recs li{background:var(--surface);border:1px solid var(--border);border-radiu
 .switch[aria-checked="true"]{background:var(--accent)}
 .switch[aria-checked="true"]::after{left:28px}
 .subhead{margin:18px 0 0;font-size:14px;font-weight:650}
+.plan{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;margin-top:12px}
+.plan .cap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.plan .cap b{font-size:30px;font-variant-numeric:tabular-nums}
+.plan .cap span{color:var(--dim);font-size:13.5px;line-height:1.5}
+.plan .bar{height:8px;border-radius:999px;background:var(--surface2);margin:12px 0 4px;overflow:hidden}
+.plan .bar i{display:block;height:100%;border-radius:999px;background:var(--mint);transition:width .25s}
+.plan .bar i.warn{background:var(--amber)} .plan .bar i.stop{background:var(--rose)}
+.tiers{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.tiers li{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;
+  font-size:14.5px;line-height:1.55;color:var(--dim)}
+.tiers li b{color:var(--text);white-space:nowrap}
+.tiers li.now{background:var(--surface2);color:var(--text)}
+.tiers .dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:6px}
+.plan .week{margin:12px 0 0;font-size:14px;line-height:1.7;color:var(--dim)}
+.plan .week b{color:var(--text)}
 details.med{background:var(--surface);border:1px solid var(--border);border-radius:20px;margin-top:28px}
 details.med summary{cursor:pointer;padding:16px;font-weight:700;min-height:44px;display:flex;align-items:center}
 details.med .body{padding:0 16px 16px;font-size:14.5px;line-height:1.75}
@@ -283,6 +298,10 @@ details.med a{color:var(--accent)}
       <details>
         <summary>密码忘了怎么办？</summary>
         <p>没有找回通道——这是为了保证只有你能进。真忘了，只能清掉数据重来（安卓：设置里清除 Go Fly 的应用数据；苹果：清 Safari 网站数据），记录也会一起清掉，所以密码记牢一点。</p>
+      </details>
+      <details>
+        <summary>节制提醒按什么标准？安全次数是多少？</summary>
+        <p>里面有一套现成方案：<b>一天最多 1 次</b>是安全线，<b>隔天 1 次、一周 3–4 次</b>更稳。今天 2 次会提醒收尾，3 次以上会强提醒先停、休息睡觉；连续多天高频、或者酸痛疲惫影响作息，也会劝你降下来。医学上没有统一的「安全次数」，这条线是帮你节制的参考，不是身体的硬上限。</p>
       </details>
       <details>
         <summary>换手机了，记录能带走吗？</summary>
@@ -552,6 +571,10 @@ function renderApp(){
   var s=state.settings,term=s.discreet?"起飞":"自慰";
   var check=state.checks[todayKey]||{sore:false,tired:false,affectsLife:false};
   var hoursSince=last==null?null:Math.max(0,(now-last)/3600000);
+  var flyStreak=0;
+  for(var f=0;f<365;f++){var fk=dateKey(new Date(now-f*DAY));
+    if((byDay[fk]||[]).length)flyStreak++;else break;}
+  var last7=inDays(7);
 
   var verdict;
   if(check.sore)verdict=["var(--rose)","先停飞，养一养",
@@ -559,6 +582,9 @@ function renderApp(){
   else if(check.affectsLife)verdict=["var(--rose)","今天先收一收",
     "医学上判断过量看的不是次数，而是它有没有挤占学习、睡眠和正常安排。",
     "先把手头的事做完，冲动放一放通常会自己退下去。"];
+  else if(todayCount>=3)verdict=["var(--rose)","今天先停，休息睡觉",
+    "今天已经 "+todayCount+" 次，过了安全线（一天最多 1 次）不少。再来更容易摩擦酸痛，也容易把作息拖乱。",
+    "洗个澡、喝点水、早点睡。明天也建议休息一天，隔天再说。"];
   else if(s.maxPerDay!=null&&todayCount>=s.maxPerDay)verdict=["var(--amber)","到你定的上限了",
     "你给自己定的是一天最多 "+s.maxPerDay+" 次，今天已经 "+todayCount+" 次。","守住自己定的节奏，明天再说。"];
   else if(s.minIntervalHours!=null&&hoursSince!=null&&hoursSince<s.minIntervalHours)
@@ -568,13 +594,21 @@ function renderApp(){
       "这不是身体不允许，是帮你守自己定的节制目标。"];
   else if(check.tired)verdict=["var(--amber)","先睡觉更划算",
     "你现在很累，硬撑着折腾只会更困。","睡醒了状态好，再决定也不迟。"];
-  else if(todayCount>=2)verdict=["var(--amber)","今天建议收尾了",
-    "今天已经 "+todayCount+" 次。次数本身不伤身体，但再来容易摩擦不适、也容易熬夜。",
-    "想节制的话，今天就到这儿。"];
-  else if(todayCount===1)verdict=["var(--mint)","今天已经一次，节奏挺稳",
-    "适度本身不伤身体，不用有负担。","想更有节制，今天就停在这里也很漂亮。"];
-  else verdict=["var(--mint)","状态允许，别有负担",
-    "医学上没有「必须隔几天」的统一标准，适度不伤身体。","前提是：不酸痛、不熬夜硬撑、不耽误正事。"];
+  else if(todayCount===2)verdict=["var(--amber)","今天收尾，别再来了",
+    "今天已经 2 次，过了安全线（一天最多 1 次）。次数本身不伤身体，但再来容易摩擦不适、也容易熬夜。",
+    "今天就到这儿，明天休息一天更稳。"];
+  else if(todayCount===1&&flyStreak>=3)verdict=["var(--amber)","今天够了，明天休息一天",
+    "你已经连续 "+flyStreak+" 天都有记录，今天这 1 次在安全线内，但连着来容易累积疲惫。",
+    "明天给自己放个假，隔天再说，节奏会更稳。"];
+  else if(todayCount===1)verdict=["var(--mint)","今天 1 次，刚好在安全线内",
+    "一天最多 1 次是这套方案的安全线，你今天没超，不用有负担。",
+    "更稳的节奏是隔天 1 次——明天休息，后天再说。"];
+  else if(last7>=5)verdict=["var(--amber)","这周有点密，今天休息正好",
+    "近 7 天已经 "+last7+" 次，比「一周 3–4 次」的稳妥节奏密了些。",
+    "今天休息一天，把频率降下来，状态会更好。"];
+  else verdict=["var(--mint)","今天还没来，状态允许",
+    "安全线是一天最多 1 次，隔天 1 次更稳。适度本身不伤身体，别有负担。",
+    "前提是：不酸痛、不熬夜硬撑、不耽误正事。"];
 
   function recRow(r){
     if(ui.editingId===r.id){
@@ -656,6 +690,35 @@ function renderApp(){
       :'<p class="empty">这天没有记录，安安静静。</p>')+
   "</section>"+
 
+  '<section class="blk" aria-label="安全次数方案"><h2>安全次数方案</h2>'+
+    '<p class="hint">照这个节奏来，不用自己纠结今天行不行。</p>'+
+    '<div class="plan"><div class="cap"><b>一天最多 1 次</b>'+
+    "<span>这是安全线 · 隔天 1 次更稳<br>今天已 "+todayCount+" 次</span></div>"+
+    '<div class="bar" aria-hidden="true"><i class="'+
+      (todayCount>=3?"stop":todayCount===2?"warn":"")+'" style="width:'+
+      (todayCount>=3?100:Math.round(todayCount*33.3))+'%"></i></div>'+
+    '<ul class="tiers">'+
+    '<li class="'+(todayCount===0?"now":"")+'"><span class="dot" style="background:var(--mint)"></span>'+
+      "<div><b>0 次 · 休息日</b>　完全正常，休息也是节奏的一部分，不用补。</div></li>"+
+    '<li class="'+(todayCount===1?"now":"")+'"><span class="dot" style="background:var(--mint)"></span>'+
+      "<div><b>1 次 · 安全线内</b>　今天到这儿就很好，明天休息、隔天再来最稳。</div></li>"+
+    '<li class="'+(todayCount===2?"now":"")+'"><span class="dot" style="background:var(--amber)"></span>'+
+      "<div><b>2 次 · 今天收尾</b>　已经过了安全线，别再来了，明天休息一天。</div></li>"+
+    '<li class="'+(todayCount>=3?"now":"")+'"><span class="dot" style="background:var(--rose)"></span>'+
+      "<div><b>3 次以上 · 先停</b>　休息、睡觉，明天也歇着，容易酸痛和拖乱作息。</div></li>"+
+    "</ul>"+
+    '<p class="week"><b>一周怎么排：</b>隔天 1 次，一周约 3–4 次最稳；连续 3 天都有，第 4 天就休息；近 7 天已经 '+last7+
+      " 次"+(last7>=5?"，有点密，这两天降一降。":"，在稳妥范围内。")+
+      "<br><b>身体信号优先：</b>酸痛、很累、影响学习或作息时，不管今天几次都先停——次数是参考，身体说了算。</p>"+
+    '<div class="chips">'+
+    '<button class="chip'+(s.maxPerDay===1&&s.minIntervalHours===24?" on":"")+
+      '" data-act="apply-safe">套用安全线 · 一天最多 1 次</button>'+
+    '<button class="chip'+(s.maxPerDay===1&&s.minIntervalHours===48?" on":"")+
+      '" data-act="apply-steady">更稳一点 · 隔天 1 次</button>'+
+    "</div>"+
+    '<p class="week">医学上没有统一的「安全次数」，这条线是帮你节制的参考，不是身体的硬上限；超了也不用自责，下一天降回来就行。</p>'+
+    "</div></section>"+
+
   '<section class="blk" aria-label="我的节奏"><h2>我的节奏（自己定）</h2>'+
     '<p class="hint">医学上没有统一标准，这里的上限是你给自己的节制目标。</p>'+
     '<p class="subhead">一天最多</p>'+
@@ -726,7 +789,13 @@ $("app-root").addEventListener("click",function(e){
     var c=state.checks[todayKey]||{sore:false,tired:false,affectsLife:false};
     c[v]=!c[v];state.checks[todayKey]=c;save();renderApp();
   }else if(act==="day"){ui.selectedDay=v;renderApp();}
-  else if(act==="set-max"){state.settings.maxPerDay=v===""?null:Number(v);save();renderApp();}
+  else if(act==="apply-safe"){
+    state.settings.maxPerDay=1;state.settings.minIntervalHours=24;save();
+    ui.notice="安全线套好了：一天最多 1 次。";renderApp();
+  }else if(act==="apply-steady"){
+    state.settings.maxPerDay=1;state.settings.minIntervalHours=48;save();
+    ui.notice="更稳节奏套好了：隔天 1 次。";renderApp();
+  }else if(act==="set-max"){state.settings.maxPerDay=v===""?null:Number(v);save();renderApp();}
   else if(act==="set-interval"){state.settings.minIntervalHours=v===""?null:Number(v);save();renderApp();}
   else if(act==="discreet"){state.settings.discreet=!state.settings.discreet;save();renderApp();}
   else if(act==="edit"){ui.editingId=id;ui.confirmDeleteId=null;renderApp();}
