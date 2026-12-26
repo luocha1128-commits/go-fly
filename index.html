@@ -284,6 +284,21 @@ ul.guide b{color:var(--text)}
 .normbox ul{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;
   font-size:14px;line-height:1.7;color:var(--dim)}
 .normbox ul b{color:var(--text)}
+/* ---------- 未满13岁关闭页 ---------- */
+.blocked{min-height:100dvh;display:flex;align-items:center;justify-content:center;
+  padding:28px 20px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:radial-gradient(130% 90% at 85% -10%,var(--night2) 0%,var(--night) 60%);color:#fff}
+.blocked-card{max-width:480px;width:100%}
+.blocked-card .plane-lg{width:76px;height:48px;color:#ff9a5c}
+.blocked-card h1{margin:14px 0 10px;font-size:30px;line-height:1.3}
+.blocked-card p{margin:0 0 14px;line-height:1.8;font-size:15.5px;color:rgba(255,255,255,.82)}
+.blocked-card p b{color:#fff}
+.blocked-card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px;
+  line-height:1.75;font-size:15px;color:rgba(255,255,255,.82)}
+.blocked-card ul b{color:#fff}
+.agewarn{margin:14px 0 0;background:color-mix(in srgb,var(--rose) 10%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--rose) 45%,var(--border));
+  border-radius:16px;padding:14px;line-height:1.7;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -296,7 +311,7 @@ ul.guide b{color:var(--text)}
       <h1>Go Fly</h1>
       <p class="tag">表面是<b>计算器</b>，里面是你的私密记录。<br />谁看都是计算器，只有你知道。</p>
       <div class="feats">
-        <span>计算器伪装</span><span>密码应用锁</span><span>一键记录</span><span>节制提醒</span><span>尺寸变化曲线</span><span>自动总结</span>
+        <span>计算器伪装</span><span>密码应用锁</span><span>一键记录</span><span>节制提醒</span><span>尺寸变化曲线</span><span>身高体重 · BMI</span><span>自动总结</span>
       </div>
     </header>
 
@@ -349,16 +364,16 @@ ul.guide b{color:var(--text)}
     </section>
 
     <section class="upd" aria-label="新功能方案">
-      <h2>新方案：年龄 · 尺寸 · 总结</h2>
+      <h2>新方案：13 岁以下劝退关闭 · 身高体重</h2>
       <p class="sub">刚做好的，先在网页版上线，点开就能试。</p>
       <ul>
-        <li><span class="n">1</span><div><b>设置年龄，不限年龄</b><br />填几岁都行，不会锁任何功能，只用来让提醒更贴合你；不填也能用。</div></li>
-        <li><span class="n">2</span><div><b>量长度和宽度</b><br />手动填厘米，统一在状态相近时量。一周最多量一次，别天天量。</div></li>
-        <li><span class="n">3</span><div><b>记录变化</b><br />每次保存日期，自动画长度、宽度两条曲线，还会算和上次、第一次差了多少。</div></li>
-        <li><span class="n">4</span><div><b>自动总结</b><br />本周几次、平均间隔、身体状态、尺寸变化，最后一句话告诉你节奏稳不稳。</div></li>
-        <li><span class="n">5</span><div><b>18 岁以下专属建议</b><br />填了未成年年龄后，自动换成更保守的青少年建议：不设安全次数、不鼓励追求频率，睡眠和学习优先；测量区还会告诉你成年正常长度是多少、为什么青少年别拿这个数字跟自己比。</div></li>
+        <li><span class="n">1</span><div><b>年龄太低，直接劝退关闭</b><br />填年龄时未满 13 岁，先弹一次确认防填错；确认后直接关闭，这个设备再打开链接也只会看到劝退页，进不去记录页，本机记录一并清掉。13 岁及以上正常用，18 岁以下自动开启青少年建议。</div></li>
+        <li><span class="n">2</span><div><b>不靠操作猜年龄</b><br />不根据点击速度、用词这些操作去猜你是不是 13 岁以上——猜不准、容易误伤。只按你填的年龄判断，填多少算多少。</div></li>
+        <li><span class="n">3</span><div><b>身高体重也是生理因素，一起记</b><br />填身高（cm）、体重（kg），自动算 BMI，保存日期、画身高和体重两条变化曲线，和年龄、尺寸一起进总结。一个月记一次就够，别天天称。</div></li>
+        <li><span class="n">4</span><div><b>BMI 分年龄看，不乱下结论</b><br />成年人按国内常用范围看（18.5–23.9 为正常范围）；13–17 岁还在长身体，不能套成年标准，只看自己的变化趋势，担心就找校医或医生。也不拿身高体重去推测长度——高矮胖瘦和长度没有简单换算，别攀比、别焦虑。</div></li>
+        <li><span class="n">5</span><div><b>长度宽度、总结照旧</b><br />手动填厘米、变化曲线、自动总结都在；总结里现在还会带上身高体重和 BMI 的变化。</div></li>
       </ul>
-      <p class="note"><b>注意：</b>新功能先在<b>网页版</b>里，安卓安装包还是上一版。年龄和测量记录也只存在你自己手机里，不联网。</p>
+      <p class="note"><b>注意：</b>新方案先在<b>网页版</b>里，安卓安装包还是上一版（没有 13 岁以下关闭和身高体重）。年龄、身高体重和测量记录都只存在你自己手机里，不联网。</p>
     </section>
 
     <div class="faq">
@@ -385,7 +400,17 @@ ul.guide b{color:var(--text)}
       </details>
       <details>
         <summary>长度和宽度怎么量？年龄有限制吗？</summary>
-        <p>进到记录页就有「长度和宽度记录」：统一在完全勃起、状态相近时量，长度用直尺贴上侧、从根部轻压到顶端，宽度量最宽处的左右直径，都填厘米。保存后会自动画变化曲线、和上次比差多少。<b>年龄没有限制</b>，填几岁都不会锁功能，只用来让总结和提醒更贴合你——比如还在发育期就提醒别和成人数据比、别天天量；不填年龄也能正常用。</p>
+        <p>进到记录页就有「长度和宽度记录」：统一在完全勃起、状态相近时量，长度用直尺贴上侧、从根部轻压到顶端，宽度量最宽处的左右直径，都填厘米。保存后会自动画变化曲线、和上次比差多少。<b>年龄下限是 13 岁</b>：未满 13 岁填了年龄会直接劝退关闭（见下一条）；13 岁及以上正常用，18 岁以下会开启青少年建议；不填年龄也能用，但总结就没法按年龄提醒你。</p>
+      </details>
+      <details>
+        <summary>未满 13 岁填了年龄会怎样？</summary>
+        <p><b>直接劝退关闭。</b>保存年龄时如果未满 13 岁，会先弹一次确认（防止把 21 填成 12 这种填错）；确认后 Go Fly 在这台设备上关闭，记录一并清掉，之后再打开链接也只会看到劝退页，进不去记录页。</p>
+        <p>不会根据你的操作去猜年龄——点击快慢、用词习惯都猜不准，只会误伤。判断只看你填的年龄。未满 13 岁身体还在发育早期，有身体方面的疑问，找家长、可信的大人或医生，比用这种工具管用得多；也不要把身体照片或尺寸发给任何陌生人。</p>
+      </details>
+      <details>
+        <summary>身高体重怎么记？BMI 怎么看？</summary>
+        <p>记录页有「身高和体重」：填身高（cm）、体重（kg），自动算 BMI、画变化曲线，并进入总结。<b>一个月记一次就够</b>，最好早上起床、上完厕所、吃东西之前称，条件统一才比得准；体重一天内上下 0.5–1 kg 很正常，别天天称、别被单次数字影响心情。</p>
+        <p><b>BMI 分年龄看：</b>成年人按国内常用范围，18.5 以下偏瘦、18.5–23.9 正常、24–27.9 超重、28 以上肥胖（只是粗略参考，不等于健康结论）。<b>13–17 岁不能套这个标准</b>——还在长个子，BMI 要结合年龄、性别看生长曲线，这里只帮你记趋势，不下结论；担心就找校医或医生。也别节食减肥、别拿身高体重推测长度，高矮胖瘦和长度没有简单换算。</p>
       </details>
       <details>
         <summary>18 岁以下有什么建议？</summary>
@@ -398,7 +423,7 @@ ul.guide b{color:var(--text)}
       </details>
       <details>
         <summary>总结会看什么？</summary>
-        <p>记录页有一张「总结」卡：近 7 天 / 30 天次数、平均间隔、连续休息天数、今天身体状态、最近一次长度宽度和变化，再加一句总判断。量过两次以上，尺寸变化会自动算出来。</p>
+        <p>记录页有一张「总结」卡：近 7 天 / 30 天次数、平均间隔、连续休息天数、今天身体状态、最近一次长度宽度和变化、最近身高体重和 BMI，再加一句总判断。量过两次以上，变化会自动算出来。</p>
       </details>
       <details>
         <summary>换手机了，记录能带走吗？</summary>
@@ -449,6 +474,26 @@ ul.guide b{color:var(--text)}
   </main>
 </div>
 
+<!-- ================= 未满13岁关闭页 ================= -->
+<div id="view-blocked" class="blocked" hidden>
+  <main class="blocked-card">
+    <svg class="plane-lg" viewBox="0 0 72 44" fill="none" aria-hidden="true">
+      <path d="M4 40 C 16 41, 28 37, 39 31" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.5 6" opacity="0.65"/>
+      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"
+        transform="translate(37.8 3.8) scale(1.35) rotate(45 12 12)"
+        stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3.2 2.4"/>
+    </svg>
+    <h1>未满 13 岁，先关掉吧</h1>
+    <p>你填的年龄未满 13 岁，这个工具不适合你。<b>Go Fly 在这台设备上已经关闭</b>，本机记录也清掉了；之后再打开这个链接，也只会看到这一页。</p>
+    <p>不用焦虑，也不用自责——你这个年纪身体还在发育早期，变化慢慢来很正常，这个工具帮不上你。</p>
+    <ul>
+      <li><b>有身体方面的疑问</b>，找家长、可信的大人或医生问，比自己查、自己量管用得多。</li>
+      <li><b>不要把身体照片或尺寸发给任何人</b>，网上有人让你发，直接拉黑并告诉大人。</li>
+      <li>把时间留给<b>睡眠、学习和运动</b>，这才是现在对身体最好的事。</li>
+    </ul>
+  </main>
+</div>
+
 <!-- ================= 记录页 ================= -->
 <div id="view-app" hidden>
   <main class="appwrap" id="app-root"></main>
@@ -459,11 +504,13 @@ ul.guide b{color:var(--text)}
 "use strict";
 var DAY=86400000;
 var LS_KEY="gofly.v1";
+var LS_BLOCKED="gofly.blocked.v1";
 var isFile=location.protocol==="file:";
 var isStandalone=isFile||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 
 /* ---------- 本地数据（只存这台手机） ---------- */
 function defaultState(){return{pinHash:null,lockOff:false,records:[],checks:{},measurements:[],
+  bodyMeasurements:[],
   settings:{maxPerDay:null,minIntervalHours:null,discreet:true,age:null}};}
 var state=defaultState();
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);
@@ -472,12 +519,24 @@ try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);
   state.checks=p.checks||{};
   state.measurements=Array.isArray(p.measurements)?p.measurements.filter(function(m){
     return m&&isFinite(m.at)&&isFinite(m.length)&&isFinite(m.width);}):[];
+  state.bodyMeasurements=Array.isArray(p.bodyMeasurements)?p.bodyMeasurements.filter(function(m){
+    return m&&isFinite(m.at)&&isFinite(m.height)&&isFinite(m.weight);}):[];
   if(p.settings)state.settings={maxPerDay:p.settings.maxPerDay!=null?p.settings.maxPerDay:null,
     minIntervalHours:p.settings.minIntervalHours!=null?p.settings.minIntervalHours:null,
     discreet:p.settings.discreet!==false,
     age:p.settings.age!=null&&isFinite(p.settings.age)?p.settings.age:null};
 }}catch(e){}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
+/* 未满13岁：劝退关闭，这台设备再打开也进不去（只按填的年龄判断，不靠操作猜） */
+var blockedUnder13=false;
+try{blockedUnder13=localStorage.getItem(LS_BLOCKED)==="1";}catch(e){}
+if(state.settings.age!=null&&state.settings.age<13)blockedUnder13=true;
+function blockUnder13(){
+  blockedUnder13=true;unlocked=false;
+  state=defaultState();
+  try{localStorage.setItem(LS_BLOCKED,"1");localStorage.removeItem(LS_KEY);}catch(e){}
+  show("blocked");
+}
 function hashPin(pin){var h1=0x811c9dc5,h2=0x01000193,s="gofly:"+pin+":fly";
   for(var i=0;i<s.length;i++){h1^=s.charCodeAt(i);h1=Math.imul(h1,0x01000193);
     h2=Math.imul(h2^s.charCodeAt(i),0x85ebca6b);}
@@ -503,15 +562,30 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){
 function fmtCm(n){return Number(n).toFixed(1)+" cm";}
 function deltaText(d){if(Math.abs(d)<0.05)return"没变";
   return (d>0?"+":"")+d.toFixed(1)+" cm";}
+function deltaUnit(d,unit){if(Math.abs(d)<0.05)return"没变";
+  return (d>0?"+":"")+d.toFixed(1)+" "+unit;}
+function bmiOf(heightCm,weightKg){var m=heightCm/100;return weightKg/(m*m);}
+function bmiInfo(age,bmi){
+  if(age!=null&&age<18)return["青少年只看趋势，不套成年标准",
+    "13–17 岁还在长个子，BMI 要结合年龄、性别看生长曲线，成年人的 18.5–23.9 不能直接套在你身上。这里只帮你记变化趋势，不下结论；担心体重或身高，找校医或医生，别自己节食。"];
+  if(age==null)return["填了年龄才好判断",
+    "成年人和青少年的 BMI 看法完全不同。填上年龄（13 岁及以上），这里才会告诉你这个数字该怎么看；没填之前只记趋势，不下结论。"];
+  if(bmi<18.5)return["成年范围：偏瘦","BMI 低于 18.5。先保证吃够、睡够，别刻意减重；持续下降或没力气、头晕，去看医生。"];
+  if(bmi<24)return["成年范围：正常","BMI 在 18.5–23.9 之间，是国内常用的正常范围。保持睡眠、运动和规律吃饭就好，不用盯着数字。"];
+  if(bmi<28)return["成年范围：超重","BMI 在 24–27.9 之间。BMI 只是粗略参考（肌肉多的人也会偏高），想调整先从睡眠、运动和少熬夜开始，别极端节食。"];
+  return["成年范围：肥胖","BMI 达到 28 以上。建议去看一次医生，结合血压、血糖一起评估，再定调整计划，别自己乱节食或乱吃药。"];
+}
 function ageAdvice(age){
-  if(age==null)return["还没填年龄","不限年龄，填了总结会按你的年龄给提醒；不填也能正常用，功能一个不少。"];
-  if(age<13)return["还在发育早期 · 青少年建议已开启","身体还没开始或刚开始发育，尺寸本来就会变，不要和任何人比，也不用追求任何次数。睡眠和学习优先；有担心、酸痛或不舒服，找家长、可信的大人或医生聊聊。"];
+  if(age==null)return["还没填年龄","13 岁及以上正常用，填了总结会按你的年龄给提醒（18 岁以下开启青少年建议，BMI 也分年龄看）；不填也能用。未满 13 岁填了年龄会直接劝退关闭。"];
+  if(age<13)return["未满 13 岁","这个工具不适合你，保存年龄后会直接劝退关闭。有身体方面的疑问，找家长、可信的大人或医生聊聊。"];
   if(age<18)return["青春期发育中 · 青少年建议已开启","不设安全次数，也不鼓励追求频率——没记录完全正常。长度和宽度还会慢慢变，一两个月量一次看趋势就够，别天天量，也别拿成年平均（约 13 cm）跟自己比，你还在长。酸痛、破皮、影响睡眠学习就立刻停，找医生或可信的大人。"];
   if(age<30)return["发育基本定型","尺寸小幅上下多半是状态和测量误差，0.5 cm 以内很常见。一月量一次看趋势就行，别被单次数字影响心情。"];
   if(age<50)return["尺寸基本稳定","这个阶段更值得关注的是睡眠、运动和勃起硬度。尺寸明显变化、或硬度持续变差，去看医生比自己量更管用。"];
   return["关注整体健康","尺寸和勃起状态的变化可能和血液循环、用药有关。明显变化或持续勃起困难，建议去看医生，别自己扛。"];
 }
-function miniChart(measures,key,color,label){
+function miniChart(measures,key,color,label,unit){
+  unit=unit||"cm";
+  function fmtV(v){return Number(v).toFixed(1)+" "+unit;}
   var W=520,H=168,pl=44,pr=18,pt=16,pb=30;
   var vals=measures.map(function(m){return m[key];});
   var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
@@ -529,11 +603,11 @@ function miniChart(measures,key,color,label){
   var pts=measures.map(function(m,i){return X(m,i).toFixed(1)+","+Y(m[key]).toFixed(1);}).join(" ");
   var dots=measures.map(function(m,i){
     return '<circle cx="'+X(m,i).toFixed(1)+'" cy="'+Y(m[key]).toFixed(1)+'" r="4.5" fill="'+color+'">'+
-      "<title>"+fmtDay(dateKey(new Date(m.at)))+" · "+fmtCm(m[key])+"</title></circle>";}).join("");
+      "<title>"+fmtDay(dateKey(new Date(m.at)))+" · "+fmtV(m[key])+"</title></circle>";}).join("");
   var first=fmtDay(dateKey(new Date(t0))),lastD=fmtDay(dateKey(new Date(t1)));
   return '<div class="chartbox"><h3><span>'+label+'变化</span><span style="color:'+color+'">最近 '+
-    fmtCm(vals[vals.length-1])+'</span></h3>'+
-    '<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+label+"变化曲线，最近 "+fmtCm(vals[vals.length-1])+'">'+
+    fmtV(vals[vals.length-1])+'</span></h3>'+
+    '<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+label+"变化曲线，最近 "+fmtV(vals[vals.length-1])+'">'+
     grid+
     (measures.length>1?'<polyline points="'+pts+'" fill="none" stroke="'+color+
       '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>':"")+
@@ -547,17 +621,21 @@ function miniChart(measures,key,color,label){
 /* ---------- 视图切换 ---------- */
 var unlocked=false;
 function show(view){
+  if(blockedUnder13)view="blocked";
   $("view-download").hidden=view!=="download";
   $("view-calc").hidden=view!=="calc";
   $("view-app").hidden=view!=="app";
+  $("view-blocked").hidden=view!=="blocked";
   window.scrollTo(0,0);
 }
 function enterApp(){ /* 点开网页版 / 从桌面图标进 */
+  if(blockedUnder13){show("blocked");return;}
   if(state.pinHash&&!unlocked){startCalc("locked");show("calc");}
   else if(!state.pinHash&&!state.lockOff){startCalc("setup");show("calc");}
   else{unlocked=true;renderApp();show("app");}
 }
 function lockNow(){
+  if(blockedUnder13){show("blocked");return;}
   unlocked=false;
   if(state.pinHash){startCalc("locked");show("calc");}
   else if(!state.lockOff){startCalc("setup");show("calc");}
@@ -691,7 +769,8 @@ function equals(){
 
 /* ---------- 记录页 ---------- */
 var ui={selectedDay:null,showBackfill:false,notice:"",editingId:null,confirmDeleteId:null,confirmRemoveLock:false,
-  ageMsg:"",measureMsg:"",editingMeasureId:null,confirmDeleteMeasureId:null};
+  ageMsg:"",measureMsg:"",editingMeasureId:null,confirmDeleteMeasureId:null,
+  bodyMsg:"",editingBodyId:null,confirmDeleteBodyId:null,confirmUnder13Age:null};
 var PLANE='<svg class="plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" transform="rotate(45 12 12)"/></svg>';
 var LOCK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor"/></svg>';
 
@@ -827,6 +906,42 @@ function renderApp(){
   var prevM=measures.length>1?measures[measures.length-2]:null;
   var daysSinceMeasure=latestM?Math.floor((now-latestM.at)/DAY):null;
   var advice=ageAdvice(s.age);
+  /* ----- 身高 / 体重 / BMI（生理因素的一部分） ----- */
+  var bodies=(state.bodyMeasurements||[]).slice().sort(function(a,b){return a.at-b.at;});
+  var bodiesDesc=bodies.slice().reverse();
+  var latestB=bodies.length?bodies[bodies.length-1]:null;
+  var firstB=bodies.length?bodies[0]:null;
+  var prevB=bodies.length>1?bodies[bodies.length-2]:null;
+  var latestBmi=latestB?bmiOf(latestB.height,latestB.weight):null;
+  var bmiNote=latestB?bmiInfo(s.age,latestBmi):null;
+  var daysSinceBody=latestB?Math.floor((now-latestB.at)/DAY):null;
+  function bodyRow(m){
+    var idx=bodies.indexOf(m),prev=idx>0?bodies[idx-1]:null;
+    if(ui.editingBodyId===m.id){
+      return '<li><div class="editform">'+
+        '<label>日期<input type="date" id="be-date" max="'+todayKey+'" value="'+dateKey(new Date(m.at))+'"></label>'+
+        '<label>身高（cm）<input type="number" id="be-height" step="0.1" inputmode="decimal" value="'+m.height+'"></label>'+
+        '<label>体重（kg）<input type="number" id="be-weight" step="0.1" inputmode="decimal" value="'+m.weight+'"></label>'+
+        '<label>备注（可空）<input id="be-note" value="'+esc(m.note||"")+'"></label>'+
+        '<div class="row"><button class="save2" data-act="body-edit-save" data-id="'+m.id+'">保存</button>'+
+        '<button class="cancel2" data-act="body-edit-cancel">取消</button></div></div></li>';
+    }
+    var btns=ui.confirmDeleteBodyId===m.id
+      ?'<button class="smallbtn danger" data-act="body-del-confirm" data-id="'+m.id+'">确认删</button>'+
+       '<button class="smallbtn" data-act="body-del-cancel">算了</button>'
+      :'<button class="smallbtn" data-act="body-edit" data-id="'+m.id+'">编辑</button>'+
+       '<button class="smallbtn" data-act="body-del" data-id="'+m.id+'">删除</button>';
+    var delta=prev
+      ?"比上次 身高 "+deltaUnit(m.height-prev.height,"cm")+" · 体重 "+
+        deltaUnit(m.weight-prev.weight,"kg")+" · BMI "+
+        deltaUnit(bmiOf(m.height,m.weight)-bmiOf(prev.height,prev.weight),"").trim()
+      :"第一次记录";
+    return '<li><div class="recrow">'+PLANE+'<div class="grow"><div class="when">'+
+      fmtDay(dateKey(new Date(m.at)))+" · "+m.height.toFixed(1)+" cm · "+
+      m.weight.toFixed(1)+" kg · BMI "+bmiOf(m.height,m.weight).toFixed(1)+"</div>"+
+      '<div class="note2">'+delta+(m.note?" · "+esc(m.note):"")+"</div>"+
+      "</div>"+btns+"</div></li>";
+  }
   function measureRow(m){
     var idx=measures.indexOf(m),prev=idx>0?measures[idx-1]:null;
     if(ui.editingMeasureId===m.id){
@@ -860,22 +975,28 @@ function renderApp(){
     :measures.length===1?"已量 1 次（长 "+fmtCm(latestM.length)+"、宽 "+fmtCm(latestM.width)+"），再量一次就能看变化"
     :"最近长 "+fmtCm(latestM.length)+"、宽 "+fmtCm(latestM.width)+"，比第一次长度 "+
       deltaText(latestM.length-firstM.length)+"、宽度 "+deltaText(latestM.width-firstM.width);
+  var physWord=!latestB?"还没记，记一次就能算 BMI、看变化"
+    :bodies.length===1?"身高 "+latestB.height.toFixed(1)+" cm、体重 "+latestB.weight.toFixed(1)+
+      " kg、BMI "+latestBmi.toFixed(1)+"（"+bmiNote[0]+"），再记一次就能看变化"
+    :"身高 "+latestB.height.toFixed(1)+" cm（比第一次 "+deltaUnit(latestB.height-firstB.height,"cm")+
+      "）、体重 "+latestB.weight.toFixed(1)+" kg（"+deltaUnit(latestB.weight-firstB.weight,"kg")+
+      "）、BMI "+latestBmi.toFixed(1)+"（"+bmiNote[0]+"）";
   var summaryLine="这周 "+last7+" 次，"+(isMinor?(todayCount>=2?"今天先停、休息睡觉"
       :last7>=4?"这周有点密，休息几天":"不追求次数，睡眠学习优先"):rhythmWord)+
-    "；身体"+bodyWord+"；尺寸"+measureWord+"。"+
-    (s.age!=null?advice[0]+"，"+(isMinor?"一两个月量一次、别和成年平均比，还在发育。":"一月量一次看趋势就够。")
-      :"填上年龄，总结还能按年龄提醒你（18 岁以下会开启青少年建议）。");
+    "；身体"+bodyWord+"；尺寸"+measureWord+"；身高体重"+physWord+"。"+
+    (s.age!=null?advice[0]+"，"+(isMinor?"一两个月量一次、别和成年平均比，还在发育；身高体重一月记一次，别节食。":"一月量一次看趋势就够。")
+      :"填上年龄，总结还能按年龄提醒你（18 岁以下会开启青少年建议，BMI 也分年龄看）。");
   function sumRow(k,v){return '<div class="sumrow"><span>'+k+"</span><b>"+v+"</b></div>";}
   var summaryHtml=
   '<section class="blk" aria-label="总结"><h2>总结</h2>'+
-    '<p class="hint">次数、身体、尺寸放一起看，一句话说清。</p>'+
+    '<p class="hint">次数、身体、尺寸、身高体重放一起看，一句话说清。</p>'+
     '<div class="card"><div class="sumrows">'+
     sumRow("近 7 天 / 30 天",last7+" 次 / "+inDays(30)+" 次")+
     sumRow("平均间隔",avgGapH==null?"记满两次就能算"
       :avgGapH>=24?(avgGapH/24).toFixed(1)+" 天":Math.round(avgGapH)+" 小时")+
     sumRow("连续休息",restStreak+" 天")+
     sumRow("今天判断",verdict[1])+
-    sumRow("年龄",s.age!=null?s.age+" 岁 · "+advice[0]:"没填（不限年龄）")+
+    sumRow("年龄",s.age!=null?s.age+" 岁 · "+advice[0]:"没填（13 岁及以上正常用）")+
     sumRow("最近测量",latestM?fmtDay(dateKey(new Date(latestM.at)))+" · 长 "+
       fmtCm(latestM.length)+" · 宽 "+fmtCm(latestM.width):"还没记录")+
     sumRow("尺寸变化",measures.length>1?"长度 "+deltaText(latestM.length-firstM.length)+
@@ -885,21 +1006,75 @@ function renderApp(){
       :isMinor?(daysSinceMeasure<30?"不用急，一两个月再量":"可以更新一次了，别天天量")
       :daysSinceMeasure<7?"不用急，满一周再量"
       :daysSinceMeasure<30?"可以量了，一月一次看趋势":"可以更新一次了")+
+    sumRow("最近身高体重",latestB?fmtDay(dateKey(new Date(latestB.at)))+" · "+
+      latestB.height.toFixed(1)+" cm · "+latestB.weight.toFixed(1)+" kg":"还没记录")+
+    sumRow("BMI",latestB?latestBmi.toFixed(1)+" · "+bmiNote[0]:"记了身高体重自动算")+
+    sumRow("身高体重变化",bodies.length>1?"身高 "+deltaUnit(latestB.height-firstB.height,"cm")+
+      " · 体重 "+deltaUnit(latestB.weight-firstB.weight,"kg")+"（共 "+bodies.length+" 次）"
+      :bodies.length===1?"再记一次就能比":"记第一次后开始算")+
+    sumRow("下次记身高体重",!latestB?"想记时记第一次"
+      :daysSinceBody<30?"不用急，满一个月再记":"可以更新一次了")+
     "</div>"+
     '<p class="oneline"><b>一句话：</b>'+esc(summaryLine)+"</p>"+
     "</div></section>";
 
   var ageHtml=
   '<section class="blk" aria-label="年龄设置"><h2>年龄设置</h2>'+
-    '<p class="hint">不限年龄，填几岁都不会锁功能；只用来让总结和提醒更贴合你。不填也能用。</p>'+
+    '<p class="hint">13 岁及以上正常用；18 岁以下开启青少年建议。未满 13 岁填了年龄会直接劝退关闭。不靠操作猜年龄，只按你填的判断。</p>'+
     '<div class="card"><div class="agerow">'+
     '<label class="field">你的年龄（岁）<input id="age-input" type="number" inputmode="numeric" '+
     'min="1" max="150" placeholder="比如 19" value="'+(s.age!=null?s.age:"")+'"></label>'+
     '<button class="savebtn" data-act="save-age">保存年龄</button></div>'+
     '<p class="oneline"><b>'+advice[0]+"</b><br>"+advice[1]+"</p>"+
+    (ui.confirmUnder13Age!=null
+      ?'<div class="agewarn"><b>你填的是 '+ui.confirmUnder13Age+' 岁，未满 13 岁。</b><br>'+
+       "确认后 Go Fly 会在这台设备上直接关闭，记录一并清掉，之后再打开链接也进不去。如果是填错了，点「填错了，改一下」。</div>"+
+       '<div class="chips"><button class="chip danger" data-act="confirm-under13">确认未满 13 岁，关闭</button>'+
+       '<button class="chip" data-act="cancel-under13">填错了，改一下</button></div>'
+      :"")+
     (s.age!=null?'<div class="chips"><button class="chip" data-act="clear-age">清除年龄</button></div>':"")+
     '<p class="formmsg" role="status">'+esc(ui.ageMsg)+"</p>"+
     "</div></section>";
+
+  var bodyHtml=
+  '<section class="blk" aria-label="身高和体重"><h2>身高和体重</h2>'+
+    '<p class="hint">身高体重也是生理因素的一部分，和年龄一起看发育、看趋势。一月记一次就够，别天天称。</p>'+
+    '<div class="card">'+
+    (latestB
+      ?'<div class="latestm"><div><div class="v">'+latestB.height.toFixed(1)+"<small> cm</small></div>"+
+       '<div class="l">最近身高 · '+fmtDay(dateKey(new Date(latestB.at)))+"</div></div>"+
+       '<div><div class="v">'+latestB.weight.toFixed(1)+"<small> kg</small></div>"+
+       '<div class="l">最近体重'+(prevB?" · 比上次 "+deltaUnit(latestB.weight-prevB.weight,"kg"):"")+"</div></div>"+
+       '<div><div class="v">'+latestBmi.toFixed(1)+"</div>"+
+       '<div class="l">BMI · '+bmiNote[0]+"</div></div></div>"+
+       '<p class="oneline"><b>'+bmiNote[0]+"</b><br>"+bmiNote[1]+"</p>"
+      :'<p>还没记过。填下面第一次，BMI 自动算，之后每次保存，身高、体重变化和曲线都会自动更新。</p>')+
+    '<div class="fieldgrid">'+
+    '<label class="field">身高（cm）<input id="b-height" type="number" step="0.1" inputmode="decimal" placeholder="比如 172"></label>'+
+    '<label class="field">体重（kg）<input id="b-weight" type="number" step="0.1" inputmode="decimal" placeholder="比如 62.5"></label>'+
+    '<label class="field">日期<input id="b-date" type="date" max="'+todayKey+'" value="'+todayKey+'"></label>'+
+    '<label class="field">备注（可空）<input id="b-note" placeholder="比如：早上称的"></label>'+
+    "</div>"+
+    '<button class="savebtn" data-act="body-save">保存这次身高体重</button>'+
+    '<p class="formmsg" role="status">'+esc(ui.bodyMsg)+"</p>"+
+    '<details class="guidebox"><summary>怎么记才准 · 怎么看</summary><ul class="guide">'+
+    "<li><b>统一条件：</b>最好早上起床、上完厕所、吃东西之前称，穿得差不多。体重一天内上下 0.5–1 kg 是水分和吃饭的影响，很正常。</li>"+
+    "<li><b>一月一次：</b>身高变得慢，体重天天称只会焦虑。一月记一次看趋势，曲线比单次数字可信。</li>"+
+    (isMinor
+      ?"<li><b>你还在长身体：</b>身高体重一起涨是发育，不是变胖。BMI 不能套成年标准（18.5–23.9 是成年人的），只看自己的趋势；担心就找校医或医生，<b>别节食减肥</b>，吃够、睡够、多运动才长得好。</li>"
+      :"<li><b>BMI 是粗略参考：</b>成年范围 18.5 以下偏瘦、18.5–23.9 正常、24–27.9 超重、28 以上肥胖；肌肉多的人 BMI 也会偏高，不能只看这一个数。</li>")+
+    "<li><b>和长度没换算关系：</b>个子高、体重重，不代表长度就长；个子矮、体重轻，也不代表就短。别拿身高体重推测自己或别人的长度，更别攀比。</li>"+
+    "<li><b>出现这些找医生：</b>体重短时间大起大落、明显没力气或头晕、"+(isMinor?"身高很久不长、":"")+"吃不下或暴饮暴食停不下来"+(isMinor?"，先告诉可信的大人":"")+"。</li>"+
+    "</ul></details>"+
+    "</div>"+
+    (bodies.length
+      ?miniChart(bodies,"height","var(--accent)","身高","cm")+
+       miniChart(bodies,"weight","var(--mint)","体重","kg")+
+       '<p class="chartcap">曲线纵轴会自动缩放，小波动看起来会显眼；体重 1 kg 以内的上下先当日常波动，别焦虑。'+
+       (bodies.length===1?"再记一次，曲线就能连起来看变化了。":"")+"</p>"+
+       '<ul class="recs">'+bodiesDesc.map(bodyRow).join("")+"</ul>"
+      :"")+
+  "</section>";
 
   var normHtml=
   '<div class="normbox"><h3>正常长度是多少？</h3>'+
@@ -1065,7 +1240,7 @@ function renderApp(){
 
   safePlanHtml+
 
-  ageHtml+measureHtml+
+  ageHtml+bodyHtml+measureHtml+
 
   '<section class="blk" aria-label="我的节奏"><h2>我的节奏（自己定）</h2>'+
     '<p class="hint">医学上没有统一标准，这里的上限是你给自己的节制目标。</p>'+
@@ -1100,6 +1275,7 @@ function renderApp(){
     "<li>所以「几次以后会伤身体」没有答案：不存在到了某个次数就开始伤的门槛。真正会伤的是动作太粗暴造成皮肤摩擦、酸痛、红肿甚至破皮（通常一两天恢复），已经酸痛还硬来，以及它开始挤占睡眠、学习和正常安排、想停却停不下来。</li>"+
     "<li>尺寸也一样：成年男性完全勃起平均约 13.1 cm、大多数在约 10–16 cm 之间、平均宽度（直径）约 3.7 cm（Veale 等 2015 年发表在 BJU International 的汇总研究，纳入 1.5 万多名成年男性）。个体差异很大，没有「应该多长」的及格线，量是为了看自己的变化，不是和别人比。0.5 cm 以内的上下多半是测量误差。</li>"+
     (isMinor?"<li>18 岁以下还在发育，没有「几岁该多长」的统一标准，现在比成年平均短、变化慢都正常。别天天量、别攀比；疼痛、明显弯曲、硬块、破皮或排尿痛，告诉可信的大人，去看医生。</li>":"")+
+    "<li>身高体重同理：BMI 只是粗略参考，成年常用范围是 18.5–23.9，青少年要结合年龄、性别看生长曲线，不能套成年标准；个子高矮、体重轻重和长度之间没有简单换算，别拿来推测或攀比。</li>"+
     "<li>小提示：洗手、动作温柔、别熬夜硬撑；如果酸痛超过两三天不退、或出现伤口/排尿不适，去看医生，别自己扛。</li>"+
     "<li>这里的判断是帮你节制的参考，不是医疗诊断。</li></ul>"+
     '<p style="color:var(--dim);margin:12px 0 4px">来源：</p>'+
@@ -1125,7 +1301,7 @@ $("app-root").addEventListener("click",function(e){
   var btn=e.target.closest("[data-act]");if(!btn)return;
   var act=btn.dataset.act,v=btn.dataset.v,id=btn.dataset.id?Number(btn.dataset.id):null;
   var todayKey=dateKey(new Date());
-  ui.notice="";ui.ageMsg="";ui.measureMsg="";
+  ui.notice="";ui.ageMsg="";ui.measureMsg="";ui.bodyMsg="";
   function parseMeasure(dateId,lenId,widId,noteId){
     var dv=$(dateId).value,parts=dv?dv.split("-").map(Number):[];
     var at=parts.length===3?new Date(parts[0],parts[1]-1,parts[2],12).getTime():NaN;
@@ -1134,6 +1310,16 @@ $("app-root").addEventListener("click",function(e){
     if(!(len>=1&&len<=35))return{err:"长度填厘米，比如 14.5；如果量出来是毫米，先除以 10 再填。"};
     if(!(wid>=0.5&&wid<=15))return{err:"宽度填厘米，比如 3.8；注意别把绕一圈的围度填进来。"};
     return{at:at,length:Math.round(len*10)/10,width:Math.round(wid*10)/10,
+      note:$(noteId).value.trim()};
+  }
+  function parseBody(dateId,heightId,weightId,noteId){
+    var dv=$(dateId).value,parts=dv?dv.split("-").map(Number):[];
+    var at=parts.length===3?new Date(parts[0],parts[1]-1,parts[2],12).getTime():NaN;
+    var h=parseFloat($(heightId).value),w=parseFloat($(weightId).value);
+    if(!isFinite(at)||dv>todayKey)return{err:"日期没填对，也不能填未来的日子。"};
+    if(!(h>=80&&h<=250))return{err:"身高填厘米，比如 172；如果填的是 1.72，那是米，乘以 100 再填。"};
+    if(!(w>=20&&w<=300))return{err:"体重填公斤（kg），比如 62.5；如果是斤，先除以 2 再填。"};
+    return{at:at,height:Math.round(h*10)/10,weight:Math.round(w*10)/10,
       note:$(noteId).value.trim()};
   }
   if(act==="record"){
@@ -1160,11 +1346,18 @@ $("app-root").addEventListener("click",function(e){
   else if(act==="discreet"){state.settings.discreet=!state.settings.discreet;save();renderApp();}
   else if(act==="save-age"){
     var age=parseInt($("age-input").value,10);
-    if(!(age>=1&&age<=150)){ui.ageMsg="年龄填 1–150 的整数就行，不限年龄，填几岁都不会锁功能。";renderApp();return;}
+    if(!(age>=1&&age<=150)){ui.confirmUnder13Age=null;
+      ui.ageMsg="年龄填 1–150 的整数。13 岁及以上正常用，未满 13 岁会直接劝退关闭。";renderApp();return;}
+    if(age<13){ui.confirmUnder13Age=age;renderApp();return;}
+    ui.confirmUnder13Age=null;
     state.settings.age=age;save();
     ui.ageMsg="年龄存好了："+age+" 岁。"+(age<18
-      ?"青少年建议已开启：页面上方多了建议卡，安全次数方案也换成了青少年版，测量区有正常长度说明。"
-      :"总结会按这个年龄给你提醒。");renderApp();
+      ?"青少年建议已开启：页面上方多了建议卡，安全次数方案也换成了青少年版，测量区有正常长度说明，身高体重也按青少年趋势看、不套成年 BMI。"
+      :"总结会按这个年龄给你提醒，身高体重 BMI 也按成年范围看。");renderApp();
+  }else if(act==="confirm-under13"){
+    if(ui.confirmUnder13Age!=null&&ui.confirmUnder13Age<13){ui.confirmUnder13Age=null;blockUnder13();}
+  }else if(act==="cancel-under13"){
+    ui.confirmUnder13Age=null;ui.ageMsg="好，没关闭。把年龄改对了再保存。";renderApp();
   }else if(act==="clear-age"){
     state.settings.age=null;save();ui.ageMsg="年龄清除了，不填也能正常用。";renderApp();
   }else if(act==="measure-save"){
@@ -1195,6 +1388,37 @@ $("app-root").addEventListener("click",function(e){
   else if(act==="measure-del-confirm"){
     state.measurements=state.measurements.filter(function(m){return m.id!==id;});save();
     ui.confirmDeleteMeasureId=null;ui.measureMsg="这条测量删掉了。";renderApp();
+  }
+  else if(act==="body-save"){
+    var pb=parseBody("b-date","b-height","b-weight","b-note");
+    if(pb.err){ui.bodyMsg=pb.err;renderApp();return;}
+    var sameDayB=null;
+    state.bodyMeasurements.forEach(function(m){
+      if(dateKey(new Date(m.at))===dateKey(new Date(pb.at)))sameDayB=m;});
+    var bmiTxt=bmiOf(pb.height,pb.weight).toFixed(1);
+    if(sameDayB){sameDayB.height=pb.height;sameDayB.weight=pb.weight;sameDayB.note=pb.note;
+      ui.bodyMsg="这天已经有一条，帮你更新成最新的了："+pb.height.toFixed(1)+" cm、"+
+        pb.weight.toFixed(1)+" kg，BMI "+bmiTxt+"。";}
+    else{state.bodyMeasurements.push({id:Date.now(),at:pb.at,height:pb.height,weight:pb.weight,note:pb.note});
+      ui.bodyMsg="记下了："+pb.height.toFixed(1)+" cm、"+pb.weight.toFixed(1)+" kg，BMI "+bmiTxt+
+        "。曲线和总结已经更新，一个月后再记下一次，别天天称。";}
+    save();renderApp();
+  }else if(act==="body-edit"){ui.editingBodyId=id;ui.confirmDeleteBodyId=null;renderApp();}
+  else if(act==="body-edit-cancel"){ui.editingBodyId=null;renderApp();}
+  else if(act==="body-edit-save"){
+    var eb=parseBody("be-date","be-height","be-weight","be-note");
+    if(eb.err){ui.bodyMsg=eb.err;renderApp();return;}
+    var clashB=state.bodyMeasurements.some(function(m){return m.id!==id&&
+      dateKey(new Date(m.at))===dateKey(new Date(eb.at));});
+    if(clashB){ui.bodyMsg="那天已经有一条身高体重了，换个日期，或者先删掉那条。";renderApp();return;}
+    state.bodyMeasurements.forEach(function(m){if(m.id===id){
+      m.at=eb.at;m.height=eb.height;m.weight=eb.weight;m.note=eb.note;}});
+    save();ui.editingBodyId=null;ui.bodyMsg="身高体重改好了，BMI、曲线和总结已更新。";renderApp();
+  }else if(act==="body-del"){ui.confirmDeleteBodyId=id;renderApp();}
+  else if(act==="body-del-cancel"){ui.confirmDeleteBodyId=null;renderApp();}
+  else if(act==="body-del-confirm"){
+    state.bodyMeasurements=state.bodyMeasurements.filter(function(m){return m.id!==id;});save();
+    ui.confirmDeleteBodyId=null;ui.bodyMsg="这条身高体重删掉了。";renderApp();
   }
   else if(act==="edit"){ui.editingId=id;ui.confirmDeleteId=null;renderApp();}
   else if(act==="edit-cancel"){ui.editingId=null;renderApp();}
@@ -1241,7 +1465,8 @@ window.addEventListener("hashchange",function(){
 });
 
 /* ---------- 入口 ---------- */
-if(isStandalone||location.hash==="#app")enterApp();
+if(blockedUnder13)blockUnder13();
+else if(isStandalone||location.hash==="#app")enterApp();
 else show("download");
 })();
 </script>
