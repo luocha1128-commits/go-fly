@@ -305,6 +305,20 @@ ul.guide b{color:var(--text)}
 .agewarn{margin:14px 0 0;background:color-mix(in srgb,var(--rose) 10%,var(--surface));
   border:1px solid color-mix(in srgb,var(--rose) 45%,var(--border));
   border-radius:16px;padding:14px;line-height:1.7;font-size:14.5px}
+.blocked-recover{margin-top:28px;background:rgba(255,255,255,.1);border-radius:20px;padding:18px}
+.blocked-recover h2{margin:0;font-size:17px}
+.blocked-recover p{margin:7px 0 0;font-size:14px;line-height:1.7;color:rgba(255,255,255,.78)}
+.recoverbtn{width:100%;margin-top:14px;background:linear-gradient(135deg,#ff9a5c,var(--accent2));
+  color:#fff;border-radius:999px;padding:14px 18px;font-size:16px;font-weight:700;
+  box-shadow:0 8px 20px rgba(255,122,69,.35)}
+.recoverbtn:active{transform:scale(.985)}
+.recoverform{margin-top:14px}
+.recoverform label{display:block;font-size:13px;color:rgba(255,255,255,.72)}
+.recoverform input{width:100%;margin-top:6px;border:0;border-radius:12px;padding:12px;
+  font:inherit;min-height:48px;background:rgba(255,255,255,.15);color:#fff;color-scheme:dark}
+.recoverform input::placeholder{color:rgba(255,255,255,.45)}
+.recovermsg{margin:10px 0 0;font-size:13.5px;line-height:1.65;color:#ffb59a}
+.recovermsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -373,7 +387,7 @@ ul.guide b{color:var(--text)}
       <h2>新方案：13 岁以下劝退关闭 · 身高体重 · 股数自填</h2>
       <p class="sub">刚做好的，先在网页版上线，点开就能试。</p>
       <ul>
-        <li><span class="n">1</span><div><b>年龄太低，直接劝退关闭</b><br />填年龄时未满 13 岁，先弹一次确认防填错；确认后直接关闭，这个设备再打开链接也只会看到劝退页，进不去记录页，本机记录一并清掉。13 岁及以上正常用，18 岁以下自动开启青少年建议。</div></li>
+        <li><span class="n">1</span><div><b>年龄太低，直接劝退关闭</b><br />填年龄时未满 13 岁，先弹一次确认防填错；确认后直接关闭，这个设备再打开链接也只会看到劝退页，进不去记录页，本机记录一并清掉。如果年龄是填错的（比如填成了 11 岁），不用清浏览器数据，在劝退页点「年龄填错了，重新填」，填回真实年龄就能打开，但清掉的记录恢复不了。13 岁及以上正常用，18 岁以下自动开启青少年建议。</div></li>
         <li><span class="n">2</span><div><b>不靠操作猜年龄</b><br />不根据点击速度、用词这些操作去猜你是不是 13 岁以上——猜不准、容易误伤。只按你填的年龄判断，填多少算多少。</div></li>
         <li><span class="n">3</span><div><b>身高体重也是生理因素，一起记</b><br />填身高（cm）、体重（kg），自动算 BMI，保存日期、画身高和体重两条变化曲线，和年龄、尺寸一起进总结。一个月记一次就够，别天天称。</div></li>
         <li><span class="n">4</span><div><b>BMI 分年龄看，不乱下结论</b><br />成年人按国内常用范围看（18.5–23.9 为正常范围）；13–17 岁还在长身体，不能套成年标准，只看自己的变化趋势，担心就找校医或医生。也不拿身高体重去推测长度——高矮胖瘦和长度没有简单换算，别攀比、别焦虑。</div></li>
@@ -412,6 +426,7 @@ ul.guide b{color:var(--text)}
       <details>
         <summary>未满 13 岁填了年龄会怎样？</summary>
         <p><b>直接劝退关闭。</b>保存年龄时如果未满 13 岁，会先弹一次确认（防止把 21 填成 12 这种填错）；确认后 Go Fly 在这台设备上关闭，记录一并清掉，之后再打开链接也只会看到劝退页，进不去记录页。</p>
+        <p><b>年龄填错了怎么办？</b>不用清 Safari 或 Muse 里的浏览器数据——在劝退页点「年龄填错了，重新填」，填回真实年龄（满 13 岁）就能打开。清掉的记录恢复不了，密码也要重新设。</p>
         <p>不会根据你的操作去猜年龄——点击快慢、用词习惯都猜不准，只会误伤。判断只看你填的年龄。未满 13 岁身体还在发育早期，有身体方面的疑问，找家长、可信的大人或医生，比用这种工具管用得多；也不要把身体照片或尺寸发给任何陌生人。</p>
       </details>
       <details>
@@ -498,6 +513,18 @@ ul.guide b{color:var(--text)}
       <li><b>不要把身体照片或尺寸发给任何人</b>，网上有人让你发，直接拉黑并告诉大人。</li>
       <li>把时间留给<b>睡眠、学习和运动</b>，这才是现在对身体最好的事。</li>
     </ul>
+    <div class="blocked-recover">
+      <h2>年龄填错了？</h2>
+      <p>比如把真实年龄填成了 11 岁，不用清浏览器数据，点下面重新填一次就行。重新填的年龄满 13 岁就能打开；之前清掉的记录恢复不了，密码也要重新设。</p>
+      <button class="recoverbtn" id="recover-toggle" type="button" aria-expanded="false">年龄填错了，重新填</button>
+      <div class="recoverform" id="recover-form" hidden>
+        <label>你的真实年龄（岁）
+          <input id="recover-age" type="number" inputmode="numeric" min="1" max="150" placeholder="比如 19" />
+        </label>
+        <button class="recoverbtn" id="recover-submit" type="button">填好了，打开 Go Fly</button>
+        <p class="recovermsg" id="recover-msg" role="status"></p>
+      </div>
+    </div>
   </main>
 </div>
 
@@ -543,6 +570,21 @@ function blockUnder13(){
   state=defaultState();
   try{localStorage.setItem(LS_BLOCKED,"1");localStorage.removeItem(LS_KEY);}catch(e){}
   show("blocked");
+}
+/* 年龄填错时的恢复入口：不用清浏览器数据，页面自己清掉关闭标记。
+   只按重新填的年龄判断：满13岁打开，未满13岁继续关闭。清掉的记录不恢复。 */
+function recoverFromBlocked(){
+  var msg=$("recover-msg");
+  var age=parseInt($("recover-age").value,10);
+  if(!(age>=1&&age<=150)){msg.textContent="年龄填 1–150 的整数，比如 19。";return;}
+  if(age<13){msg.textContent="你填的还是未满 13 岁，Go Fly 继续关闭。有身体方面的疑问，找家长、可信的大人或医生聊聊。";return;}
+  blockedUnder13=false;
+  state=defaultState();
+  state.settings.age=age;
+  try{localStorage.removeItem(LS_BLOCKED);}catch(e){}
+  save();
+  msg.textContent="";
+  enterApp();
 }
 function hashPin(pin){var h1=0x811c9dc5,h2=0x01000193,s="gofly:"+pin+":fly";
   for(var i=0;i<s.length;i++){h1^=s.charCodeAt(i);h1=Math.imul(h1,0x01000193);
@@ -1060,7 +1102,7 @@ function renderApp(){
     '<p class="oneline"><b>'+advice[0]+"</b><br>"+advice[1]+"</p>"+
     (ui.confirmUnder13Age!=null
       ?'<div class="agewarn"><b>你填的是 '+ui.confirmUnder13Age+' 岁，未满 13 岁。</b><br>'+
-       "确认后 Go Fly 会在这台设备上直接关闭，记录一并清掉，之后再打开链接也进不去。如果是填错了，点「填错了，改一下」。</div>"+
+       "确认后 Go Fly 会在这台设备上直接关闭，记录一并清掉、恢复不了。如果是填错了，点「填错了，改一下」；真关闭了，之后也能在劝退页重新填真实年龄打开。</div>"+
        '<div class="chips"><button class="chip danger" data-act="confirm-under13">确认未满 13 岁，关闭</button>'+
        '<button class="chip" data-act="cancel-under13">填错了，改一下</button></div>'
       :"")+
@@ -1503,6 +1545,16 @@ document.querySelectorAll("img[data-src]").forEach(function(img){
 $("ios-open").addEventListener("click",function(){
   try{history.replaceState(null,"","#app");}catch(e){}
   enterApp();
+});
+$("recover-toggle").addEventListener("click",function(){
+  var form=$("recover-form");
+  form.hidden=!form.hidden;
+  this.setAttribute("aria-expanded",String(!form.hidden));
+  if(!form.hidden)$("recover-age").focus();
+});
+$("recover-submit").addEventListener("click",recoverFromBlocked);
+$("recover-age").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();recoverFromBlocked();}
 });
 window.addEventListener("hashchange",function(){
   if(location.hash==="#app"&&!$("view-download").hidden)enterApp();
