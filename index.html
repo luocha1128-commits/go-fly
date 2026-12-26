@@ -290,7 +290,7 @@ ul.guide b{color:var(--text)}
 .normbox ul{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;
   font-size:14px;line-height:1.7;color:var(--dim)}
 .normbox ul b{color:var(--text)}
-/* ---------- 未满13岁关闭页 ---------- */
+/* ---------- 未满12岁关闭页 ---------- */
 .blocked{min-height:100dvh;display:flex;align-items:center;justify-content:center;
   padding:28px 20px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:radial-gradient(130% 90% at 85% -10%,var(--night2) 0%,var(--night) 60%);color:#fff}
@@ -317,6 +317,7 @@ ul.guide b{color:var(--text)}
 .recoverform input{width:100%;margin-top:6px;border:0;border-radius:12px;padding:12px;
   font:inherit;min-height:48px;background:rgba(255,255,255,.15);color:#fff;color-scheme:dark}
 .recoverform input::placeholder{color:rgba(255,255,255,.45)}
+.recovergrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .recovermsg{margin:10px 0 0;font-size:13.5px;line-height:1.65;color:#ffb59a}
 .recovermsg:empty{display:none}
 </style>
@@ -331,7 +332,7 @@ ul.guide b{color:var(--text)}
       <h1>Go Fly</h1>
       <p class="tag">表面是<b>计算器</b>，里面是你的私密记录。<br />谁看都是计算器，只有你知道。</p>
       <div class="feats">
-        <span>计算器伪装</span><span>密码应用锁</span><span>一键记录</span><span>射了几股自己填</span><span>节制提醒</span><span>尺寸变化曲线</span><span>身高体重 · BMI</span><span>自动总结</span>
+        <span>计算器伪装</span><span>密码应用锁</span><span>出生年月核对</span><span>一键记录</span><span>射了几股自己填</span><span>节制提醒</span><span>尺寸变化曲线</span><span>身高体重 · BMI</span><span>自动总结</span>
       </div>
     </header>
 
@@ -384,17 +385,17 @@ ul.guide b{color:var(--text)}
     </section>
 
     <section class="upd" aria-label="新功能方案">
-      <h2>新方案：13 岁以下劝退关闭 · 身高体重 · 股数自填</h2>
+      <h2>新方案：未满 12 岁劝退关闭 · 出生年月核对 · 身高体重 · 股数自填</h2>
       <p class="sub">刚做好的，先在网页版上线，点开就能试。</p>
       <ul>
-        <li><span class="n">1</span><div><b>年龄太低，直接劝退关闭</b><br />填年龄时未满 13 岁，先弹一次确认防填错；确认后直接关闭，这个设备再打开链接也只会看到劝退页，进不去记录页，本机记录一并清掉。如果年龄是填错的（比如填成了 11 岁），不用清浏览器数据，在劝退页点「年龄填错了，重新填」，填回真实年龄就能打开，但清掉的记录恢复不了。13 岁及以上正常用，18 岁以下自动开启青少年建议。</div></li>
-        <li><span class="n">2</span><div><b>不靠操作猜年龄</b><br />不根据点击速度、用词这些操作去猜你是不是 13 岁以上——猜不准、容易误伤。只按你填的年龄判断，填多少算多少。</div></li>
+        <li><span class="n">1</span><div><b>最低年龄 12 岁，太低直接劝退关闭</b><br />填年龄时未满 12 岁，先弹一次确认防填错；确认后直接关闭，这个设备再打开链接也只会看到劝退页，进不去记录页，本机记录一并清掉。如果年龄是填错的（比如填成了 11 岁），不用清浏览器数据，在劝退页点「年龄填错了，重新填」，填回真实年龄和出生年月就能打开，但清掉的记录恢复不了。12 岁及以上正常用，18 岁以下自动开启青少年建议。</div></li>
+        <li><span class="n">2</span><div><b>出生年份加月份算年龄，对不上就拦</b><br />不用出题，也不用生活常识题、初中数学题。填年龄时还要填出生年份和月份，页面按出生年月算出你现在几岁：和填的年龄对不上，直接拦下不保存，改对了才能存；算出来未满 12 岁，就走上面的劝退关闭。劝退页重新填时也一样核对。也不靠点击速度、用词这些操作猜年龄——猜不准、容易误伤。</div></li>
         <li><span class="n">3</span><div><b>身高体重也是生理因素，一起记</b><br />填身高（cm）、体重（kg），自动算 BMI，保存日期、画身高和体重两条变化曲线，和年龄、尺寸一起进总结。一个月记一次就够，别天天称。</div></li>
-        <li><span class="n">4</span><div><b>BMI 分年龄看，不乱下结论</b><br />成年人按国内常用范围看（18.5–23.9 为正常范围）；13–17 岁还在长身体，不能套成年标准，只看自己的变化趋势，担心就找校医或医生。也不拿身高体重去推测长度——高矮胖瘦和长度没有简单换算，别攀比、别焦虑。</div></li>
+        <li><span class="n">4</span><div><b>BMI 分年龄看，不乱下结论</b><br />成年人按国内常用范围看（18.5–23.9 为正常范围）；12–17 岁还在长身体，不能套成年标准，只看自己的变化趋势，担心就找校医或医生。也不拿身高体重去推测长度——高矮胖瘦和长度没有简单换算，别攀比、别焦虑。</div></li>
         <li><span class="n">5</span><div><b>长度宽度、总结照旧</b><br />手动填厘米、变化曲线、自动总结都在；总结里现在还会带上身高体重和 BMI 的变化。</div></li>
         <li><span class="n">6</span><div><b>射了几股，自己填</b><br />不给选项让你选，每次记录时自己填数字（没数清就留空），补记和编辑里也能填。总结里会看最近一次和平均股数。股数多少没有标准，不用比、不用追求多。</div></li>
       </ul>
-      <p class="note"><b>注意：</b>新方案先在<b>网页版</b>里，安卓安装包还是上一版（没有 13 岁以下关闭、身高体重和股数自填）。年龄、股数、身高体重和测量记录都只存在你自己手机里，不联网。</p>
+      <p class="note"><b>注意：</b>新方案先在<b>网页版</b>里，安卓安装包还是上一版（没有未满 12 岁关闭、出生年月核对、身高体重和股数自填）。年龄、出生年月、股数、身高体重和测量记录都只存在你自己手机里，不联网。</p>
     </section>
 
     <div class="faq">
@@ -421,18 +422,19 @@ ul.guide b{color:var(--text)}
       </details>
       <details>
         <summary>长度和宽度怎么量？年龄有限制吗？</summary>
-        <p>进到记录页就有「长度和宽度记录」：统一在完全勃起、状态相近时量，长度用直尺贴上侧、从根部轻压到顶端，宽度量最宽处的左右直径，都填厘米。保存后会自动画变化曲线、和上次比差多少。<b>年龄下限是 13 岁</b>：未满 13 岁填了年龄会直接劝退关闭（见下一条）；13 岁及以上正常用，18 岁以下会开启青少年建议；不填年龄也能用，但总结就没法按年龄提醒你。</p>
+        <p>进到记录页就有「长度和宽度记录」：统一在完全勃起、状态相近时量，长度用直尺贴上侧、从根部轻压到顶端，宽度量最宽处的左右直径，都填厘米。保存后会自动画变化曲线、和上次比差多少。<b>年龄下限是 12 岁</b>：未满 12 岁填了年龄会直接劝退关闭（见下一条）；12 岁及以上正常用，18 岁以下会开启青少年建议；不填年龄也能用，但总结就没法按年龄提醒你。填年龄时还要填出生年份和月份核对，对不上会被拦下、存不了。</p>
       </details>
       <details>
-        <summary>未满 13 岁填了年龄会怎样？</summary>
-        <p><b>直接劝退关闭。</b>保存年龄时如果未满 13 岁，会先弹一次确认（防止把 21 填成 12 这种填错）；确认后 Go Fly 在这台设备上关闭，记录一并清掉，之后再打开链接也只会看到劝退页，进不去记录页。</p>
-        <p><b>年龄填错了怎么办？</b>不用清 Safari 或 Muse 里的浏览器数据——在劝退页点「年龄填错了，重新填」，填回真实年龄（满 13 岁）就能打开。清掉的记录恢复不了，密码也要重新设。</p>
-        <p>不会根据你的操作去猜年龄——点击快慢、用词习惯都猜不准，只会误伤。判断只看你填的年龄。未满 13 岁身体还在发育早期，有身体方面的疑问，找家长、可信的大人或医生，比用这种工具管用得多；也不要把身体照片或尺寸发给任何陌生人。</p>
+        <summary>未满 12 岁填了年龄会怎样？出生年月对不上呢？</summary>
+        <p><b>先核对出生年月。</b>保存年龄时要一起填出生年份和月份，页面按出生年月算你现在几岁：和填的年龄对不上，直接拦下、不保存，把年龄和出生年月改对了才能存（生日就在这个月、还没过生日的话，差 1 岁也算对得上）。</p>
+        <p><b>未满 12 岁直接劝退关闭。</b>对得上但未满 12 岁，会先弹一次确认（防止把 21 填成 11 这种填错）；确认后 Go Fly 在这台设备上关闭，记录一并清掉，之后再打开链接也只会看到劝退页，进不去记录页。</p>
+        <p><b>年龄填错了怎么办？</b>不用清 Safari 或 Muse 里的浏览器数据——在劝退页点「年龄填错了，重新填」，填回真实年龄和出生年月（对得上、且满 12 岁）就能打开；对不上会被拦下，继续关闭。清掉的记录恢复不了，密码也要重新设。</p>
+        <p>不会出题考你，也不会根据你的操作去猜年龄——点击快慢、用词习惯都猜不准，只会误伤。判断只看你填的年龄和出生年月算不算得对。未满 12 岁身体还在发育早期，有身体方面的疑问，找家长、可信的大人或医生，比用这种工具管用得多；也不要把身体照片或尺寸发给任何陌生人。</p>
       </details>
       <details>
         <summary>身高体重怎么记？BMI 怎么看？</summary>
         <p>记录页有「身高和体重」：填身高（cm）、体重（kg），自动算 BMI、画变化曲线，并进入总结。<b>一个月记一次就够</b>，最好早上起床、上完厕所、吃东西之前称，条件统一才比得准；体重一天内上下 0.5–1 kg 很正常，别天天称、别被单次数字影响心情。</p>
-        <p><b>BMI 分年龄看：</b>成年人按国内常用范围，18.5 以下偏瘦、18.5–23.9 正常、24–27.9 超重、28 以上肥胖（只是粗略参考，不等于健康结论）。<b>13–17 岁不能套这个标准</b>——还在长个子，BMI 要结合年龄、性别看生长曲线，这里只帮你记趋势，不下结论；担心就找校医或医生。也别节食减肥、别拿身高体重推测长度，高矮胖瘦和长度没有简单换算。</p>
+        <p><b>BMI 分年龄看：</b>成年人按国内常用范围，18.5 以下偏瘦、18.5–23.9 正常、24–27.9 超重、28 以上肥胖（只是粗略参考，不等于健康结论）。<b>12–17 岁不能套这个标准</b>——还在长个子，BMI 要结合年龄、性别看生长曲线，这里只帮你记趋势，不下结论；担心就找校医或医生。也别节食减肥、别拿身高体重推测长度，高矮胖瘦和长度没有简单换算。</p>
       </details>
       <details>
         <summary>18 岁以下有什么建议？</summary>
@@ -496,7 +498,7 @@ ul.guide b{color:var(--text)}
   </main>
 </div>
 
-<!-- ================= 未满13岁关闭页 ================= -->
+<!-- ================= 未满12岁关闭页 ================= -->
 <div id="view-blocked" class="blocked" hidden>
   <main class="blocked-card">
     <svg class="plane-lg" viewBox="0 0 72 44" fill="none" aria-hidden="true">
@@ -505,8 +507,8 @@ ul.guide b{color:var(--text)}
         transform="translate(37.8 3.8) scale(1.35) rotate(45 12 12)"
         stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3.2 2.4"/>
     </svg>
-    <h1>未满 13 岁，先关掉吧</h1>
-    <p>你填的年龄未满 13 岁，这个工具不适合你。<b>Go Fly 在这台设备上已经关闭</b>，本机记录也清掉了；之后再打开这个链接，也只会看到这一页。</p>
+    <h1>未满 12 岁，先关掉吧</h1>
+    <p>你填的年龄未满 12 岁，这个工具不适合你。<b>Go Fly 在这台设备上已经关闭</b>，本机记录也清掉了；之后再打开这个链接，也只会看到这一页。</p>
     <p>不用焦虑，也不用自责——你这个年纪身体还在发育早期，变化慢慢来很正常，这个工具帮不上你。</p>
     <ul>
       <li><b>有身体方面的疑问</b>，找家长、可信的大人或医生问，比自己查、自己量管用得多。</li>
@@ -515,12 +517,20 @@ ul.guide b{color:var(--text)}
     </ul>
     <div class="blocked-recover">
       <h2>年龄填错了？</h2>
-      <p>比如把真实年龄填成了 11 岁，不用清浏览器数据，点下面重新填一次就行。重新填的年龄满 13 岁就能打开；之前清掉的记录恢复不了，密码也要重新设。</p>
+      <p>比如把真实年龄填成了 11 岁，不用清浏览器数据，点下面重新填一次就行。年龄要和出生年份、月份算得对上，并且满 12 岁，才能打开；对不上会被拦下，继续关闭。之前清掉的记录恢复不了，密码也要重新设。</p>
       <button class="recoverbtn" id="recover-toggle" type="button" aria-expanded="false">年龄填错了，重新填</button>
       <div class="recoverform" id="recover-form" hidden>
         <label>你的真实年龄（岁）
           <input id="recover-age" type="number" inputmode="numeric" min="1" max="150" placeholder="比如 19" />
         </label>
+        <div class="recovergrid">
+          <label>出生年份
+            <input id="recover-birth-year" type="number" inputmode="numeric" min="1900" max="2100" placeholder="比如 2007" />
+          </label>
+          <label>出生月份
+            <input id="recover-birth-month" type="number" inputmode="numeric" min="1" max="12" placeholder="比如 6" />
+          </label>
+        </div>
         <button class="recoverbtn" id="recover-submit" type="button">填好了，打开 Go Fly</button>
         <p class="recovermsg" id="recover-msg" role="status"></p>
       </div>
@@ -545,7 +555,7 @@ var isStandalone=isFile||(window.matchMedia&&matchMedia("(display-mode: standalo
 /* ---------- 本地数据（只存这台手机） ---------- */
 function defaultState(){return{pinHash:null,lockOff:false,records:[],checks:{},measurements:[],
   bodyMeasurements:[],
-  settings:{maxPerDay:null,minIntervalHours:null,discreet:true,age:null}};}
+  settings:{maxPerDay:null,minIntervalHours:null,discreet:true,age:null,birthYear:null,birthMonth:null}};}
 var state=defaultState();
 try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);
   state.pinHash=p.pinHash||null;state.lockOff=!!p.lockOff;
@@ -558,29 +568,52 @@ try{var raw=localStorage.getItem(LS_KEY);if(raw){var p=JSON.parse(raw);
   if(p.settings)state.settings={maxPerDay:p.settings.maxPerDay!=null?p.settings.maxPerDay:null,
     minIntervalHours:p.settings.minIntervalHours!=null?p.settings.minIntervalHours:null,
     discreet:p.settings.discreet!==false,
-    age:p.settings.age!=null&&isFinite(p.settings.age)?p.settings.age:null};
+    age:p.settings.age!=null&&isFinite(p.settings.age)?p.settings.age:null,
+    birthYear:p.settings.birthYear!=null&&isFinite(p.settings.birthYear)?p.settings.birthYear:null,
+    birthMonth:p.settings.birthMonth!=null&&isFinite(p.settings.birthMonth)?p.settings.birthMonth:null};
 }}catch(e){}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
-/* 未满13岁：劝退关闭，这台设备再打开也进不去（只按填的年龄判断，不靠操作猜） */
-var blockedUnder13=false;
-try{blockedUnder13=localStorage.getItem(LS_BLOCKED)==="1";}catch(e){}
-if(state.settings.age!=null&&state.settings.age<13)blockedUnder13=true;
-function blockUnder13(){
-  blockedUnder13=true;unlocked=false;
+/* 出生年月核对：按出生年份+月份算年龄，和填的年龄对不上就拦下（不保存、不打开）。
+   不用出题，也不用生活常识题/初中数学题，更不靠操作猜年龄。 */
+function checkBirthAge(age,birthYear,birthMonth){
+  var nowD=new Date(),cy=nowD.getFullYear(),cm=nowD.getMonth()+1;
+  if(!(birthYear>=cy-150&&birthYear<=cy))
+    return{err:"出生年份填四位数字，比如 2007。"};
+  if(!(birthMonth>=1&&birthMonth<=12))
+    return{err:"出生月份填 1–12，比如 6。"};
+  var hi=cy-birthYear-(cm<birthMonth?1:0);
+  if(hi<0)return{err:"出生年月不能是未来，检查一下年份和月份。"};
+  /* 生日就在这个月时可能还没过生日，差 1 岁也算对得上 */
+  var lo=cm===birthMonth?Math.max(0,hi-1):hi;
+  if(age<lo||age>hi)
+    return{err:"对不上，拦下了：按 "+birthYear+" 年 "+birthMonth+" 月出生算，你现在应该是 "+
+      (lo===hi?hi:lo+" 或 "+hi)+" 岁，和填的 "+age+" 岁对不上。把年龄和出生年月改对了再保存。"};
+  return{ok:true};
+}
+/* 未满12岁：劝退关闭，这台设备再打开也进不去 */
+var blockedUnder12=false;
+try{blockedUnder12=localStorage.getItem(LS_BLOCKED)==="1";}catch(e){}
+if(state.settings.age!=null&&state.settings.age<12)blockedUnder12=true;
+function blockUnder12(){
+  blockedUnder12=true;unlocked=false;
   state=defaultState();
   try{localStorage.setItem(LS_BLOCKED,"1");localStorage.removeItem(LS_KEY);}catch(e){}
   show("blocked");
 }
 /* 年龄填错时的恢复入口：不用清浏览器数据，页面自己清掉关闭标记。
-   只按重新填的年龄判断：满13岁打开，未满13岁继续关闭。清掉的记录不恢复。 */
+   年龄必须和出生年月算得对上、且满12岁才打开；对不上或未满12岁继续关闭。清掉的记录不恢复。 */
 function recoverFromBlocked(){
   var msg=$("recover-msg");
   var age=parseInt($("recover-age").value,10);
+  var by=parseInt($("recover-birth-year").value,10);
+  var bm=parseInt($("recover-birth-month").value,10);
   if(!(age>=1&&age<=150)){msg.textContent="年龄填 1–150 的整数，比如 19。";return;}
-  if(age<13){msg.textContent="你填的还是未满 13 岁，Go Fly 继续关闭。有身体方面的疑问，找家长、可信的大人或医生聊聊。";return;}
-  blockedUnder13=false;
+  var chk=checkBirthAge(age,by,bm);
+  if(chk.err){msg.textContent=chk.err;return;}
+  if(age<12){msg.textContent="出生年月对得上，但你还是未满 12 岁，Go Fly 继续关闭。有身体方面的疑问，找家长、可信的大人或医生聊聊。";return;}
+  blockedUnder12=false;
   state=defaultState();
-  state.settings.age=age;
+  state.settings.age=age;state.settings.birthYear=by;state.settings.birthMonth=bm;
   try{localStorage.removeItem(LS_BLOCKED);}catch(e){}
   save();
   msg.textContent="";
@@ -626,17 +659,17 @@ function deltaUnit(d,unit){if(Math.abs(d)<0.05)return"没变";
 function bmiOf(heightCm,weightKg){var m=heightCm/100;return weightKg/(m*m);}
 function bmiInfo(age,bmi){
   if(age!=null&&age<18)return["青少年只看趋势，不套成年标准",
-    "13–17 岁还在长个子，BMI 要结合年龄、性别看生长曲线，成年人的 18.5–23.9 不能直接套在你身上。这里只帮你记变化趋势，不下结论；担心体重或身高，找校医或医生，别自己节食。"];
+    "12–17 岁还在长个子，BMI 要结合年龄、性别看生长曲线，成年人的 18.5–23.9 不能直接套在你身上。这里只帮你记变化趋势，不下结论；担心体重或身高，找校医或医生，别自己节食。"];
   if(age==null)return["填了年龄才好判断",
-    "成年人和青少年的 BMI 看法完全不同。填上年龄（13 岁及以上），这里才会告诉你这个数字该怎么看；没填之前只记趋势，不下结论。"];
+    "成年人和青少年的 BMI 看法完全不同。填上年龄（12 岁及以上），这里才会告诉你这个数字该怎么看；没填之前只记趋势，不下结论。"];
   if(bmi<18.5)return["成年范围：偏瘦","BMI 低于 18.5。先保证吃够、睡够，别刻意减重；持续下降或没力气、头晕，去看医生。"];
   if(bmi<24)return["成年范围：正常","BMI 在 18.5–23.9 之间，是国内常用的正常范围。保持睡眠、运动和规律吃饭就好，不用盯着数字。"];
   if(bmi<28)return["成年范围：超重","BMI 在 24–27.9 之间。BMI 只是粗略参考（肌肉多的人也会偏高），想调整先从睡眠、运动和少熬夜开始，别极端节食。"];
   return["成年范围：肥胖","BMI 达到 28 以上。建议去看一次医生，结合血压、血糖一起评估，再定调整计划，别自己乱节食或乱吃药。"];
 }
 function ageAdvice(age){
-  if(age==null)return["还没填年龄","13 岁及以上正常用，填了总结会按你的年龄给提醒（18 岁以下开启青少年建议，BMI 也分年龄看）；不填也能用。未满 13 岁填了年龄会直接劝退关闭。"];
-  if(age<13)return["未满 13 岁","这个工具不适合你，保存年龄后会直接劝退关闭。有身体方面的疑问，找家长、可信的大人或医生聊聊。"];
+  if(age==null)return["还没填年龄","12 岁及以上正常用，填了总结会按你的年龄给提醒（18 岁以下开启青少年建议，BMI 也分年龄看）；不填也能用。填年龄时要填出生年月核对，对不上会被拦下；未满 12 岁会直接劝退关闭。"];
+  if(age<12)return["未满 12 岁","这个工具不适合你，保存年龄后会直接劝退关闭。有身体方面的疑问，找家长、可信的大人或医生聊聊。"];
   if(age<18)return["青春期发育中 · 青少年建议已开启","不设安全次数，也不鼓励追求频率——没记录完全正常。长度和宽度还会慢慢变，一两个月量一次看趋势就够，别天天量，也别拿成年平均（约 13 cm）跟自己比，你还在长。酸痛、破皮、影响睡眠学习就立刻停，找医生或可信的大人。"];
   if(age<30)return["发育基本定型","尺寸小幅上下多半是状态和测量误差，0.5 cm 以内很常见。一月量一次看趋势就行，别被单次数字影响心情。"];
   if(age<50)return["尺寸基本稳定","这个阶段更值得关注的是睡眠、运动和勃起硬度。尺寸明显变化、或硬度持续变差，去看医生比自己量更管用。"];
@@ -680,7 +713,7 @@ function miniChart(measures,key,color,label,unit){
 /* ---------- 视图切换 ---------- */
 var unlocked=false;
 function show(view){
-  if(blockedUnder13)view="blocked";
+  if(blockedUnder12)view="blocked";
   $("view-download").hidden=view!=="download";
   $("view-calc").hidden=view!=="calc";
   $("view-app").hidden=view!=="app";
@@ -688,13 +721,13 @@ function show(view){
   window.scrollTo(0,0);
 }
 function enterApp(){ /* 点开网页版 / 从桌面图标进 */
-  if(blockedUnder13){show("blocked");return;}
+  if(blockedUnder12){show("blocked");return;}
   if(state.pinHash&&!unlocked){startCalc("locked");show("calc");}
   else if(!state.pinHash&&!state.lockOff){startCalc("setup");show("calc");}
   else{unlocked=true;renderApp();show("app");}
 }
 function lockNow(){
-  if(blockedUnder13){show("blocked");return;}
+  if(blockedUnder12){show("blocked");return;}
   unlocked=false;
   if(state.pinHash){startCalc("locked");show("calc");}
   else if(!state.lockOff){startCalc("setup");show("calc");}
@@ -829,7 +862,7 @@ function equals(){
 /* ---------- 记录页 ---------- */
 var ui={selectedDay:null,showBackfill:false,notice:"",editingId:null,confirmDeleteId:null,confirmRemoveLock:false,
   ageMsg:"",measureMsg:"",editingMeasureId:null,confirmDeleteMeasureId:null,
-  bodyMsg:"",editingBodyId:null,confirmDeleteBodyId:null,confirmUnder13Age:null};
+  bodyMsg:"",editingBodyId:null,confirmDeleteBodyId:null,confirmUnder12Age:null};
 var PLANE='<svg class="plane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" transform="rotate(45 12 12)"/></svg>';
 var LOCK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor"/></svg>';
 
@@ -1070,7 +1103,7 @@ function renderApp(){
       latestSpurt.spurts+" 股":"还没填（自己填，可空）")+
     sumRow("平均股数",avgSpurts==null?"填了以后自动算"
       :avgSpurts.toFixed(1)+" 股（共填 "+spurtRecs.length+" 次）")+
-    sumRow("年龄",s.age!=null?s.age+" 岁 · "+advice[0]:"没填（13 岁及以上正常用）")+
+    sumRow("年龄",s.age!=null?s.age+" 岁 · "+advice[0]:"没填（12 岁及以上正常用）")+
     sumRow("最近测量",latestM?fmtDay(dateKey(new Date(latestM.at)))+" · 长 "+
       fmtCm(latestM.length)+" · 宽 "+fmtCm(latestM.width):"还没记录")+
     sumRow("尺寸变化",measures.length>1?"长度 "+deltaText(latestM.length-firstM.length)+
@@ -1094,17 +1127,23 @@ function renderApp(){
 
   var ageHtml=
   '<section class="blk" aria-label="年龄设置"><h2>年龄设置</h2>'+
-    '<p class="hint">13 岁及以上正常用；18 岁以下开启青少年建议。未满 13 岁填了年龄会直接劝退关闭。不靠操作猜年龄，只按你填的判断。</p>'+
-    '<div class="card"><div class="agerow">'+
+    '<p class="hint">12 岁及以上正常用；18 岁以下开启青少年建议。填年龄时一起填出生年份和月份，页面会按出生年月算年龄核对：对不上直接拦下、存不了；对得上但未满 12 岁，会直接劝退关闭。不用出题，也不靠操作猜年龄。</p>'+
+    '<div class="card"><div class="fieldgrid" style="margin-top:0">'+
     '<label class="field">你的年龄（岁）<input id="age-input" type="number" inputmode="numeric" '+
     'min="1" max="150" placeholder="比如 19" value="'+(s.age!=null?s.age:"")+'"></label>'+
-    '<button class="savebtn" data-act="save-age">保存年龄</button></div>'+
+    '<label class="field">出生年份<input id="age-birth-year" type="number" inputmode="numeric" '+
+    'min="1900" max="2100" placeholder="比如 2007" value="'+(s.birthYear!=null?s.birthYear:"")+'"></label>'+
+    '<label class="field">出生月份<input id="age-birth-month" type="number" inputmode="numeric" '+
+    'min="1" max="12" placeholder="比如 6" value="'+(s.birthMonth!=null?s.birthMonth:"")+'"></label>'+
+    '</div>'+
+    '<button class="savebtn" data-act="save-age">保存年龄（核对出生年月）</button>'+
+    '<p class="formmsg" style="color:var(--dim)">出生年月只用来算年龄核对，只存在这台手机里，不联网。生日就在这个月、还没过生日的话，差 1 岁也算对得上。</p>'+
     '<p class="oneline"><b>'+advice[0]+"</b><br>"+advice[1]+"</p>"+
-    (ui.confirmUnder13Age!=null
-      ?'<div class="agewarn"><b>你填的是 '+ui.confirmUnder13Age+' 岁，未满 13 岁。</b><br>'+
-       "确认后 Go Fly 会在这台设备上直接关闭，记录一并清掉、恢复不了。如果是填错了，点「填错了，改一下」；真关闭了，之后也能在劝退页重新填真实年龄打开。</div>"+
-       '<div class="chips"><button class="chip danger" data-act="confirm-under13">确认未满 13 岁，关闭</button>'+
-       '<button class="chip" data-act="cancel-under13">填错了，改一下</button></div>'
+    (ui.confirmUnder12Age!=null
+      ?'<div class="agewarn"><b>你填的是 '+ui.confirmUnder12Age+' 岁，出生年月算出来也对得上，未满 12 岁。</b><br>'+
+       "确认后 Go Fly 会在这台设备上直接关闭，记录一并清掉、恢复不了。如果是填错了，点「填错了，改一下」；真关闭了，之后也能在劝退页重新填真实年龄和出生年月打开。</div>"+
+       '<div class="chips"><button class="chip danger" data-act="confirm-under12">确认未满 12 岁，关闭</button>'+
+       '<button class="chip" data-act="cancel-under12">填错了，改一下</button></div>'
       :"")+
     (s.age!=null?'<div class="chips"><button class="chip" data-act="clear-age">清除年龄</button></div>':"")+
     '<p class="formmsg" role="status">'+esc(ui.ageMsg)+"</p>"+
@@ -1430,20 +1469,25 @@ $("app-root").addEventListener("click",function(e){
   else if(act==="discreet"){state.settings.discreet=!state.settings.discreet;save();renderApp();}
   else if(act==="save-age"){
     var age=parseInt($("age-input").value,10);
-    if(!(age>=1&&age<=150)){ui.confirmUnder13Age=null;
-      ui.ageMsg="年龄填 1–150 的整数。13 岁及以上正常用，未满 13 岁会直接劝退关闭。";renderApp();return;}
-    if(age<13){ui.confirmUnder13Age=age;renderApp();return;}
-    ui.confirmUnder13Age=null;
-    state.settings.age=age;save();
-    ui.ageMsg="年龄存好了："+age+" 岁。"+(age<18
+    var by=parseInt($("age-birth-year").value,10);
+    var bm=parseInt($("age-birth-month").value,10);
+    if(!(age>=1&&age<=150)){ui.confirmUnder12Age=null;
+      ui.ageMsg="年龄填 1–150 的整数。12 岁及以上正常用，未满 12 岁会直接劝退关闭。";renderApp();return;}
+    var chkAge=checkBirthAge(age,by,bm);
+    if(chkAge.err){ui.confirmUnder12Age=null;ui.ageMsg=chkAge.err;renderApp();return;}
+    if(age<12){ui.confirmUnder12Age=age;renderApp();return;}
+    ui.confirmUnder12Age=null;
+    state.settings.age=age;state.settings.birthYear=by;state.settings.birthMonth=bm;save();
+    ui.ageMsg="出生年月对上了，年龄存好了："+age+" 岁。"+(age<18
       ?"青少年建议已开启：页面上方多了建议卡，安全次数方案也换成了青少年版，测量区有正常长度说明，身高体重也按青少年趋势看、不套成年 BMI。"
       :"总结会按这个年龄给你提醒，身高体重 BMI 也按成年范围看。");renderApp();
-  }else if(act==="confirm-under13"){
-    if(ui.confirmUnder13Age!=null&&ui.confirmUnder13Age<13){ui.confirmUnder13Age=null;blockUnder13();}
-  }else if(act==="cancel-under13"){
-    ui.confirmUnder13Age=null;ui.ageMsg="好，没关闭。把年龄改对了再保存。";renderApp();
+  }else if(act==="confirm-under12"){
+    if(ui.confirmUnder12Age!=null&&ui.confirmUnder12Age<12){ui.confirmUnder12Age=null;blockUnder12();}
+  }else if(act==="cancel-under12"){
+    ui.confirmUnder12Age=null;ui.ageMsg="好，没关闭。把年龄和出生年月改对了再保存。";renderApp();
   }else if(act==="clear-age"){
-    state.settings.age=null;save();ui.ageMsg="年龄清除了，不填也能正常用。";renderApp();
+    state.settings.age=null;state.settings.birthYear=null;state.settings.birthMonth=null;save();
+    ui.ageMsg="年龄和出生年月清除了，不填也能正常用。";renderApp();
   }else if(act==="measure-save"){
     var pm=parseMeasure("m-date","m-length","m-width","m-note");
     if(pm.err){ui.measureMsg=pm.err;renderApp();return;}
@@ -1553,15 +1597,17 @@ $("recover-toggle").addEventListener("click",function(){
   if(!form.hidden)$("recover-age").focus();
 });
 $("recover-submit").addEventListener("click",recoverFromBlocked);
-$("recover-age").addEventListener("keydown",function(e){
-  if(e.key==="Enter"){e.preventDefault();recoverFromBlocked();}
+["recover-age","recover-birth-year","recover-birth-month"].forEach(function(id){
+  $(id).addEventListener("keydown",function(e){
+    if(e.key==="Enter"){e.preventDefault();recoverFromBlocked();}
+  });
 });
 window.addEventListener("hashchange",function(){
   if(location.hash==="#app"&&!$("view-download").hidden)enterApp();
 });
 
 /* ---------- 入口 ---------- */
-if(blockedUnder13)blockUnder13();
+if(blockedUnder12)blockUnder12();
 else if(isStandalone||location.hash==="#app")enterApp();
 else show("download");
 })();
