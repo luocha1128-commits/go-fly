@@ -268,6 +268,22 @@ ul.guide{margin:6px 0 2px;padding-left:20px;display:flex;flex-direction:column;g
   font-size:14px;line-height:1.7;color:var(--dim)}
 ul.guide b{color:var(--text)}
 .dup{color:var(--mint);font-weight:650}.ddown{color:var(--amber);font-weight:650}
+.youth{background:color-mix(in srgb,var(--mint) 12%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--mint) 45%,var(--border));
+  border-radius:20px;padding:16px;margin-top:12px}
+.youth p{margin:0;line-height:1.7;font-size:14.5px}
+.youth ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;
+  font-size:14.5px;line-height:1.7;color:var(--dim)}
+.youth ul b{color:var(--text)}
+.normbox{margin-top:14px;background:var(--surface2);border-radius:16px;padding:14px}
+.normbox h3{margin:0;font-size:15px}
+.normnums{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px}
+.normnums .v{font-size:26px;font-weight:750;line-height:1.1;font-variant-numeric:tabular-nums}
+.normnums .v small{font-size:13px;font-weight:500;color:var(--dim)}
+.normnums .l{font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.5}
+.normbox ul{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:7px;
+  font-size:14px;line-height:1.7;color:var(--dim)}
+.normbox ul b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -340,6 +356,7 @@ ul.guide b{color:var(--text)}
         <li><span class="n">2</span><div><b>量长度和宽度</b><br />手动填厘米，统一在状态相近时量。一周最多量一次，别天天量。</div></li>
         <li><span class="n">3</span><div><b>记录变化</b><br />每次保存日期，自动画长度、宽度两条曲线，还会算和上次、第一次差了多少。</div></li>
         <li><span class="n">4</span><div><b>自动总结</b><br />本周几次、平均间隔、身体状态、尺寸变化，最后一句话告诉你节奏稳不稳。</div></li>
+        <li><span class="n">5</span><div><b>18 岁以下专属建议</b><br />填了未成年年龄后，自动换成更保守的青少年建议：不设安全次数、不鼓励追求频率，睡眠和学习优先；测量区还会告诉你成年正常长度是多少、为什么青少年别拿这个数字跟自己比。</div></li>
       </ul>
       <p class="note"><b>注意：</b>新功能先在<b>网页版</b>里，安卓安装包还是上一版。年龄和测量记录也只存在你自己手机里，不联网。</p>
     </section>
@@ -369,6 +386,15 @@ ul.guide b{color:var(--text)}
       <details>
         <summary>长度和宽度怎么量？年龄有限制吗？</summary>
         <p>进到记录页就有「长度和宽度记录」：统一在完全勃起、状态相近时量，长度用直尺贴上侧、从根部轻压到顶端，宽度量最宽处的左右直径，都填厘米。保存后会自动画变化曲线、和上次比差多少。<b>年龄没有限制</b>，填几岁都不会锁功能，只用来让总结和提醒更贴合你——比如还在发育期就提醒别和成人数据比、别天天量；不填年龄也能正常用。</p>
+      </details>
+      <details>
+        <summary>18 岁以下有什么建议？</summary>
+        <p>填年龄时填了 18 岁以下，记录页会自动多一张<b>青少年建议卡</b>，提醒也会变保守：<b>不给「安全次数」、不鼓励追求频率</b>，没记录完全正常，不用补、不用试。睡眠和学习优先，别熬夜，别靠刺激内容助推；酸痛、红肿、破皮、排尿不适，或者影响到睡眠学习、想停却停不下来，就立刻停，找医生或可信的大人聊聊。测量只看自己慢慢的变化，不攀比、不焦虑。</p>
+      </details>
+      <details>
+        <summary>正常长度是多少？</summary>
+        <p>成年男性完全勃起时，平均长度约 <b>13 cm</b>（大型汇总研究测得约 13.1 cm），大多数人在约 <b>10–16 cm</b> 之间都正常；平均宽度（直径）约 <b>3.7 cm</b>。个体差异本来就很大，没有「及格线」，网上和视频里的数字普遍夸张，别拿来比。</p>
+        <p><b>18 岁以下注意：</b>你还在发育，发育早晚能差好几年，没有一张「几岁该多长」的统一标准表，现在比成年平均短非常正常，变化慢也正常。别天天量，一两个月量一次看趋势就够；如果有疼痛、明显弯曲、硬块、破皮或排尿痛，去看医生。</p>
       </details>
       <details>
         <summary>总结会看什么？</summary>
@@ -479,8 +505,8 @@ function deltaText(d){if(Math.abs(d)<0.05)return"没变";
   return (d>0?"+":"")+d.toFixed(1)+" cm";}
 function ageAdvice(age){
   if(age==null)return["还没填年龄","不限年龄，填了总结会按你的年龄给提醒；不填也能正常用，功能一个不少。"];
-  if(age<13)return["还在发育早期","身体还没开始或刚开始发育，尺寸本来就会变，不要和任何人比。记录以养成健康习惯为主，有担心就找家长或医生聊聊。"];
-  if(age<18)return["青春期发育中","长度和宽度还会慢慢变，一两个月量一次看趋势就够，别天天量，也别拿网上的成人数据跟自己比——那不是你这个阶段的标准。酸痛、不舒服就先停。"];
+  if(age<13)return["还在发育早期 · 青少年建议已开启","身体还没开始或刚开始发育，尺寸本来就会变，不要和任何人比，也不用追求任何次数。睡眠和学习优先；有担心、酸痛或不舒服，找家长、可信的大人或医生聊聊。"];
+  if(age<18)return["青春期发育中 · 青少年建议已开启","不设安全次数，也不鼓励追求频率——没记录完全正常。长度和宽度还会慢慢变，一两个月量一次看趋势就够，别天天量，也别拿成年平均（约 13 cm）跟自己比，你还在长。酸痛、破皮、影响睡眠学习就立刻停，找医生或可信的大人。"];
   if(age<30)return["发育基本定型","尺寸小幅上下多半是状态和测量误差，0.5 cm 以内很常见。一月量一次看趋势就行，别被单次数字影响心情。"];
   if(age<50)return["尺寸基本稳定","这个阶段更值得关注的是睡眠、运动和勃起硬度。尺寸明显变化、或硬度持续变差，去看医生比自己量更管用。"];
   return["关注整体健康","尺寸和勃起状态的变化可能和血液循环、用药有关。明显变化或持续勃起困难，建议去看医生，别自己扛。"];
@@ -728,6 +754,31 @@ function renderApp(){
     "安全线是一天最多 1 次，隔天 1 次更稳。适度本身不伤身体，别有负担。",
     "前提是：不酸痛、不熬夜硬撑、不耽误正事。"];
 
+  var isMinor=s.age!=null&&s.age<18;
+  if(isMinor){
+    if(check.sore)verdict=["var(--rose)","先停，养一养",
+      "酸痛、红肿或破皮时立刻停，别硬来，一般休息一两天能恢复。",
+      "超过两三天不退、有伤口或排尿痛，告诉可信的大人，去看医生。"];
+    else if(check.affectsLife)verdict=["var(--rose)","先停，把睡眠和学习放前面",
+      "已经影响到睡眠或学习，就说明该收一收了，这比次数重要得多。",
+      "先把正事和觉睡好；想停却停不下来，找医生或可信的大人聊聊，不丢人。"];
+    else if(todayCount>=2)verdict=["var(--rose)","今天先停，别再来了",
+      "青少年不设「安全次数」，也不鼓励追求频率。今天已经 "+todayCount+" 次，再来更容易酸痛，也容易拖乱作息。",
+      "洗个澡、早点睡，明天也休息。别靠刺激内容助推。"];
+    else if(check.tired)verdict=["var(--amber)","先睡觉更划算",
+      "你现在很累，睡眠优先，硬撑着折腾只会更困、更影响学习。",
+      "睡醒了再说，今天没记录也完全正常。"];
+    else if(todayCount===1)verdict=["var(--amber)","今天就到这里",
+      "青少年不给安全次数、不鼓励再来。偶尔一次不用自责，但别把它变成每天的习惯，更别熬夜。",
+      "把时间留给睡眠、学习和运动，身体还在发育。"];
+    else if(last7>=4)verdict=["var(--amber)","这周有点密，休息几天",
+      "近 7 天已经 "+last7+" 次。对青少年来说，频率降下来、作息稳住，比什么都重要。",
+      "接下来几天休息，别看刺激内容助推，冲动放一放通常会自己退下去。"];
+    else verdict=["var(--mint)","没记录，完全正常",
+      "青少年不需要追求次数，也没有「应该几次」这回事，不用补、不用试。",
+      "睡眠、学习、运动优先；身体不舒服或有担心，找医生或可信的大人。"];
+  }
+
   function recRow(r){
     if(ui.editingId===r.id){
       return '<li><div class="editform">'+
@@ -809,9 +860,11 @@ function renderApp(){
     :measures.length===1?"已量 1 次（长 "+fmtCm(latestM.length)+"、宽 "+fmtCm(latestM.width)+"），再量一次就能看变化"
     :"最近长 "+fmtCm(latestM.length)+"、宽 "+fmtCm(latestM.width)+"，比第一次长度 "+
       deltaText(latestM.length-firstM.length)+"、宽度 "+deltaText(latestM.width-firstM.width);
-  var summaryLine="这周 "+last7+" 次，"+rhythmWord+"；身体"+bodyWord+"；尺寸"+measureWord+"。"+
-    (s.age!=null?advice[0]+"，"+(s.age<18?"别天天量、别和成人比。":"一月量一次看趋势就够。")
-      :"填上年龄，总结还能按年龄提醒你。");
+  var summaryLine="这周 "+last7+" 次，"+(isMinor?(todayCount>=2?"今天先停、休息睡觉"
+      :last7>=4?"这周有点密，休息几天":"不追求次数，睡眠学习优先"):rhythmWord)+
+    "；身体"+bodyWord+"；尺寸"+measureWord+"。"+
+    (s.age!=null?advice[0]+"，"+(isMinor?"一两个月量一次、别和成年平均比，还在发育。":"一月量一次看趋势就够。")
+      :"填上年龄，总结还能按年龄提醒你（18 岁以下会开启青少年建议）。");
   function sumRow(k,v){return '<div class="sumrow"><span>'+k+"</span><b>"+v+"</b></div>";}
   var summaryHtml=
   '<section class="blk" aria-label="总结"><h2>总结</h2>'+
@@ -829,6 +882,7 @@ function renderApp(){
       " · 宽度 "+deltaText(latestM.width-firstM.width)+"（共 "+measures.length+" 次）"
       :measures.length===1?"再记一次就能比":"量第一次后开始算")+
     sumRow("下次测量",!latestM?"想量时量第一次"
+      :isMinor?(daysSinceMeasure<30?"不用急，一两个月再量":"可以更新一次了，别天天量")
       :daysSinceMeasure<7?"不用急，满一周再量"
       :daysSinceMeasure<30?"可以量了，一月一次看趋势":"可以更新一次了")+
     "</div>"+
@@ -847,9 +901,27 @@ function renderApp(){
     '<p class="formmsg" role="status">'+esc(ui.ageMsg)+"</p>"+
     "</div></section>";
 
+  var normHtml=
+  '<div class="normbox"><h3>正常长度是多少？</h3>'+
+    '<div class="normnums">'+
+    '<div><div class="v">约 13.1<small> cm</small></div><div class="l">成年平均长度<br>完全勃起时量</div></div>'+
+    '<div><div class="v">10–16<small> cm</small></div><div class="l">大多数成年人在<br>这个范围都正常</div></div>'+
+    '<div><div class="v">约 3.7<small> cm</small></div><div class="l">成年平均宽度（直径）<br>别和绕一圈的围度比</div></div>'+
+    "</div><ul>"+
+    "<li><b>没有及格线：</b>这是 1.5 万多名成年男性的汇总研究平均数，个体差异本来就大，短一点长一点都正常。网上和视频里的数字普遍夸张，别拿来比。</li>"+
+    (isMinor
+      ?"<li><b>你还在发育：</b>18 岁以下没有「几岁该多长」的统一标准，发育早晚能差好几年，现在比成年平均 13 cm 短非常正常，几个月才变一点、变化慢也正常。别拿成年数字给自己下结论。</li>"+
+       "<li><b>别天天量、别攀比：</b>一两个月量一次、只和过去的自己比就够了；量得越勤，误差越大、越焦虑。</li>"
+      :"<li><b>别天天量：</b>0.5 cm 以内的上下多半是状态和测量误差。一月量一次看趋势，只和过去的自己比。</li>")+
+    "<li><b>疲软时不能比：</b>没勃起的长度受温度、情绪影响很大，忽长忽短正常，只记完全勃起时的。</li>"+
+    "<li><b>出现这些去看医生：</b>疼痛、明显弯曲、摸到硬块、破皮不愈、排尿痛或不适"+(isMinor?"，先告诉可信的大人":"")+"。别自己挤、掰、硬拉，想靠拉扯变长只会弄伤自己。</li>"+
+    "</ul></div>";
+
   var measureHtml=
   '<section class="blk" aria-label="长度和宽度记录"><h2>长度和宽度记录</h2>'+
-    '<p class="hint">统一在完全勃起、状态相近时量，填厘米。一周最多量一次，一月一次看趋势最准。</p>'+
+    '<p class="hint">统一在完全勃起、状态相近时量，填厘米。'+
+    (isMinor?"你还在发育，一两个月量一次看趋势就够，别天天量、别攀比。"
+      :"一周最多量一次，一月一次看趋势最准。")+"</p>"+
     '<div class="card">'+
     (latestM
       ?'<div class="latestm"><div><div class="v">'+latestM.length.toFixed(1)+"<small> cm</small></div>"+
@@ -865,11 +937,13 @@ function renderApp(){
     "</div>"+
     '<button class="savebtn" data-act="measure-save">保存这次测量</button>'+
     '<p class="formmsg" role="status">'+esc(ui.measureMsg)+"</p>"+
+    normHtml+
     '<details class="guidebox"><summary>怎么量才准</summary><ul class="guide">'+
     "<li><b>长度：</b>完全勃起时，直尺贴上侧，从根部（耻骨处轻压）量到顶端，尺子别弯、别使劲压。</li>"+
     "<li><b>宽度：</b>量最宽处的左右直径。注意别把围度（绕一圈的周长）混填进来，以后都用同一种量法。</li>"+
     "<li><b>统一条件：</b>同一状态、差不多时间、室温别太冷。疲软和勃起不能比，只记勃起的。</li>"+
-    "<li><b>别天天量：</b>0.5 cm 以内的上下多半是误差和状态差异，不是真的变了。一周最多一次，一月一次看趋势。</li>"+
+    "<li><b>别天天量：</b>0.5 cm 以内的上下多半是误差和状态差异，不是真的变了。"+
+    (isMinor?"还在发育，一两个月量一次看趋势就够。":"一周最多一次，一月一次看趋势。")+"</li>"+
     "<li><b>不舒服就停：</b>量的时候别挤别掰，酸痛就别量了，先休息。</li>"+
     "</ul></details>"+
     "</div>"+
@@ -882,48 +956,34 @@ function renderApp(){
       :"")+
   "</section>";
 
-  var html=
-  '<section class="today" aria-label="今日状态"><div class="stars"></div>'+
-    '<div class="top"><div><div class="brand"><b>GO FLY</b> · '+fmtDay(todayKey)+"</div>"+
-    "<h1>"+(todayCount>0?"今天已"+term:"今天还没"+term)+"</h1></div>"+
-    '<button class="lockbtn" data-act="lock">'+LOCK+(lockOn?"锁定":"设置应用锁")+"</button></div>"+
-    '<div class="nums"><div><div class="big">'+todayCount+"<small>次</small></div>"+
-    '<div class="lab">今日次数</div></div>'+
-    '<div><div class="since">'+sinceLabel(last,now)+"</div>"+
-    '<div class="lab">距上次'+(last?"（"+fmtTime(last)+"）":"")+"</div></div></div>"+
-    '<div class="verdict"><div class="vt"><span class="dot" style="background:'+verdict[0]+'"></span>'+
-    verdict[1]+"</div><p>"+verdict[2]+"</p><p>"+verdict[3]+"</p></div>"+
-    '<div class="actions"><button class="recbtn" data-act="record">'+
-    (s.discreet?"✈ 记录一次起飞":"记录一次")+"</button>"+
-    '<button class="ghostbtn" data-act="backfill-toggle" aria-expanded="'+ui.showBackfill+'">补记</button></div>'+
-    (ui.showBackfill
-      ?'<div class="backfill"><label>什么时候<input type="datetime-local" id="bf-time" value="'+
-        toLocalInput(now)+'"></label>'+
-        '<label>备注（可空）<input id="bf-note" placeholder="比如：睡前"></label>'+
-        '<button class="save" data-act="backfill-save">保存补记</button></div>'
-      :"")+
-    (ui.notice?'<p class="notice" role="status">'+esc(ui.notice)+"</p>":"")+
-  "</section>"+
+  var youthHtml=!isMinor?"":(
+  '<section class="blk" aria-label="青少年建议"><h2>青少年建议（18 岁以下）</h2>'+
+    '<p class="hint">你填的年龄是 '+s.age+' 岁，提醒自动换成更保守的这一套。</p>'+
+    '<div class="youth"><p><b>先说清：不鼓励追求频率，也不给「安全次数」。</b>'+
+    "没有「应该几次」这回事，没记录完全正常，不用补、不用试、不用和任何人比。</p><ul>"+
+    "<li><b>睡眠和学习优先：</b>别熬夜，别让它挤占上课、作业和休息；已经影响到，就先停下来收一收。</li>"+
+    "<li><b>别靠刺激内容助推：</b>越看越想、越想越频繁，是最容易失控的路子。冲动来了先放一放、去运动或洗澡，通常会自己退下去。</li>"+
+    "<li><b>身体信号立刻停：</b>酸痛、红肿、破皮、排尿不适，马上停，休息一两天；超过两三天不退或有伤口，告诉可信的大人，去看医生。</li>"+
+    "<li><b>想停却停不下来：</b>这不是丢人的事，找医生、学校心理老师或可信的大人聊聊，比自己硬扛管用。</li>"+
+    "<li><b>长度别焦虑：</b>成年平均勃起约 13 cm，但你还在发育，现在短于这个数非常正常，变化慢也正常。测量只看自己一两个月的变化，不攀比、不天天量（下面测量区有详细说明）。</li>"+
+    "<li><b>几次会伤身体？没有这个数字。</b>真正伤的是动作太粗暴磨破皮、酸痛了还硬来、熬夜硬撑。判断标准是身体信号和生活有没有被挤占。</li>"+
+    "</ul></div></section>");
 
-  '<section class="blk" aria-label="今天身体怎么样"><h2>今天身体怎么样</h2>'+
-    '<p class="hint">点一点，上面判断会跟着变。</p><div class="chips">'+
-    checkChip("sore","有点酸痛 / 摩擦不适")+checkChip("tired","很累，想睡觉")+
-    checkChip("affectsLife","有点影响学习 / 作息")+"</div></section>"+
-
-  '<section class="stats" aria-label="数据一览">'+
-    [["近7天",inDays(7)+" 次"],["近30天",inDays(30)+" 次"],["连续休息",restStreak+" 天"],
-     ["平均间隔",avgGapH==null?"—":avgGapH>=24?(avgGapH/24).toFixed(1)+" 天":Math.round(avgGapH)+" 小时"]]
-    .map(function(x){return '<div class="stat"><b>'+x[1]+"</b><span>"+x[0]+"</span></div>";}).join("")+
-  "</section>"+
-
-  summaryHtml+
-
-  '<section class="blk" aria-label="最近五周"><h2>最近五周</h2><div class="cal">'+calHtml+"</div>"+
-    '<p class="dayline">'+(ui.selectedDay===todayKey?"今天":fmtDay(ui.selectedDay))+" · "+selRecs.length+" 次</p>"+
-    (selRecs.length?'<ul class="recs">'+selRecs.map(recRow).join("")+"</ul>"
-      :'<p class="empty">这天没有记录，安安静静。</p>')+
-  "</section>"+
-
+  var safePlanHtml=isMinor?(
+  '<section class="blk" aria-label="青少年节制建议"><h2>青少年节制建议</h2>'+
+    '<p class="hint">18 岁以下不套用成人的安全次数方案，只看身体和生活。</p>'+
+    '<div class="plan">'+
+    '<p class="week" style="margin-top:0"><b>没有安全次数，也不用追求次数。</b>没记录完全正常；偶尔一次不用自责，但别变成每天的习惯，更别熬夜、别靠刺激内容助推。</p>'+
+    '<ul class="tiers">'+
+    '<li><span class="dot" style="background:var(--mint)"></span><div><b>没记录</b>　完全正常，不用补、不用试。</div></li>'+
+    '<li><span class="dot" style="background:var(--amber)"></span><div><b>今天已经有记录</b>　今天就到这里，把时间留给睡眠、学习和运动。</div></li>'+
+    '<li><span class="dot" style="background:var(--rose)"></span><div><b>一天多次 / 连续多天</b>　先停，休息几天；酸痛、破皮、影响睡眠学习立刻停，找医生或可信的大人。</div></li>'+
+    "</ul>"+
+    '<p class="oneline"><b>几次以后会伤身体？没有这个数字。</b><br>'+
+    "不存在到了第几次就开始伤的门槛。真正会伤的是动作太粗暴磨得酸痛、红肿甚至破皮，已经酸痛了还硬来，熬夜硬撑挤占睡眠学习，以及想停却停不下来。"+
+    "<br><b>出现这些就先停：</b>酸痛、红肿、破皮、排尿不适。休息一两天一般能恢复；超过两三天不退、有伤口、排尿痛，告诉可信的大人，去看医生。</p>"+
+    "</div></section>"
+  ):(
   '<section class="blk" aria-label="安全次数方案"><h2>安全次数方案</h2>'+
     '<p class="hint">照这个节奏来，不用自己纠结今天行不行。</p>'+
     '<div class="plan"><div class="cap"><b>一天最多 1 次</b>'+
@@ -956,7 +1016,54 @@ function renderApp(){
     "<br><b>真正会伤的是这些：</b>动作太粗暴、摩擦太久，把皮肤磨得酸痛、红肿甚至破皮；已经酸痛了还硬来；熬夜硬撑、挤占睡眠和学习；想停却停不下来。"+
     "<br><b>出现这些就先停：</b>酸痛、红肿、破皮、排尿不适。休息一两天一般能恢复；超过两三天不退、有伤口、排尿痛，就去看医生，别自己扛。"+
     "<br>记住判断标准不是次数，是<b>身体信号</b>和<b>生活有没有被挤占</b>。</p>"+
-    "</div></section>"+
+    "</div></section>"
+  );
+
+  var html=
+  '<section class="today" aria-label="今日状态"><div class="stars"></div>'+
+    '<div class="top"><div><div class="brand"><b>GO FLY</b> · '+fmtDay(todayKey)+"</div>"+
+    "<h1>"+(todayCount>0?"今天已"+term:"今天还没"+term)+"</h1></div>"+
+    '<button class="lockbtn" data-act="lock">'+LOCK+(lockOn?"锁定":"设置应用锁")+"</button></div>"+
+    '<div class="nums"><div><div class="big">'+todayCount+"<small>次</small></div>"+
+    '<div class="lab">今日次数</div></div>'+
+    '<div><div class="since">'+sinceLabel(last,now)+"</div>"+
+    '<div class="lab">距上次'+(last?"（"+fmtTime(last)+"）":"")+"</div></div></div>"+
+    '<div class="verdict"><div class="vt"><span class="dot" style="background:'+verdict[0]+'"></span>'+
+    verdict[1]+"</div><p>"+verdict[2]+"</p><p>"+verdict[3]+"</p></div>"+
+    '<div class="actions"><button class="recbtn" data-act="record">'+
+    (s.discreet?"✈ 记录一次起飞":"记录一次")+"</button>"+
+    '<button class="ghostbtn" data-act="backfill-toggle" aria-expanded="'+ui.showBackfill+'">补记</button></div>'+
+    (ui.showBackfill
+      ?'<div class="backfill"><label>什么时候<input type="datetime-local" id="bf-time" value="'+
+        toLocalInput(now)+'"></label>'+
+        '<label>备注（可空）<input id="bf-note" placeholder="比如：睡前"></label>'+
+        '<button class="save" data-act="backfill-save">保存补记</button></div>'
+      :"")+
+    (ui.notice?'<p class="notice" role="status">'+esc(ui.notice)+"</p>":"")+
+  "</section>"+
+
+  youthHtml+
+
+  '<section class="blk" aria-label="今天身体怎么样"><h2>今天身体怎么样</h2>'+
+    '<p class="hint">点一点，上面判断会跟着变。</p><div class="chips">'+
+    checkChip("sore","有点酸痛 / 摩擦不适")+checkChip("tired","很累，想睡觉")+
+    checkChip("affectsLife","有点影响学习 / 作息")+"</div></section>"+
+
+  '<section class="stats" aria-label="数据一览">'+
+    [["近7天",inDays(7)+" 次"],["近30天",inDays(30)+" 次"],["连续休息",restStreak+" 天"],
+     ["平均间隔",avgGapH==null?"—":avgGapH>=24?(avgGapH/24).toFixed(1)+" 天":Math.round(avgGapH)+" 小时"]]
+    .map(function(x){return '<div class="stat"><b>'+x[1]+"</b><span>"+x[0]+"</span></div>";}).join("")+
+  "</section>"+
+
+  summaryHtml+
+
+  '<section class="blk" aria-label="最近五周"><h2>最近五周</h2><div class="cal">'+calHtml+"</div>"+
+    '<p class="dayline">'+(ui.selectedDay===todayKey?"今天":fmtDay(ui.selectedDay))+" · "+selRecs.length+" 次</p>"+
+    (selRecs.length?'<ul class="recs">'+selRecs.map(recRow).join("")+"</ul>"
+      :'<p class="empty">这天没有记录，安安静静。</p>')+
+  "</section>"+
+
+  safePlanHtml+
 
   ageHtml+measureHtml+
 
@@ -991,7 +1098,8 @@ function renderApp(){
     "<li>"+(s.discreet?"这件事":"自慰")+"是正常、常见的行为，适度不会伤身体，也不会导致视力下降、勃起功能障碍、不育或「精气耗尽」——这些都是没有证据的说法。</li>"+
     "<li>没有统一的「正常频率」：有人每天、有人每月一次、有人从不，都在正常范围内。每天甚至一天多次，本身也不被认为有害。</li>"+
     "<li>所以「几次以后会伤身体」没有答案：不存在到了某个次数就开始伤的门槛。真正会伤的是动作太粗暴造成皮肤摩擦、酸痛、红肿甚至破皮（通常一两天恢复），已经酸痛还硬来，以及它开始挤占睡眠、学习和正常安排、想停却停不下来。</li>"+
-    "<li>尺寸也一样：个体差异很大，没有「应该多长」的及格线，量是为了看自己的变化，不是和别人比。0.5 cm 以内的上下多半是测量误差。</li>"+
+    "<li>尺寸也一样：成年男性完全勃起平均约 13.1 cm、大多数在约 10–16 cm 之间、平均宽度（直径）约 3.7 cm（Veale 等 2015 年发表在 BJU International 的汇总研究，纳入 1.5 万多名成年男性）。个体差异很大，没有「应该多长」的及格线，量是为了看自己的变化，不是和别人比。0.5 cm 以内的上下多半是测量误差。</li>"+
+    (isMinor?"<li>18 岁以下还在发育，没有「几岁该多长」的统一标准，现在比成年平均短、变化慢都正常。别天天量、别攀比；疼痛、明显弯曲、硬块、破皮或排尿痛，告诉可信的大人，去看医生。</li>":"")+
     "<li>小提示：洗手、动作温柔、别熬夜硬撑；如果酸痛超过两三天不退、或出现伤口/排尿不适，去看医生，别自己扛。</li>"+
     "<li>这里的判断是帮你节制的参考，不是医疗诊断。</li></ul>"+
     '<p style="color:var(--dim);margin:12px 0 4px">来源：</p>'+
@@ -1054,7 +1162,9 @@ $("app-root").addEventListener("click",function(e){
     var age=parseInt($("age-input").value,10);
     if(!(age>=1&&age<=150)){ui.ageMsg="年龄填 1–150 的整数就行，不限年龄，填几岁都不会锁功能。";renderApp();return;}
     state.settings.age=age;save();
-    ui.ageMsg="年龄存好了："+age+" 岁。总结会按这个年龄给你提醒。";renderApp();
+    ui.ageMsg="年龄存好了："+age+" 岁。"+(age<18
+      ?"青少年建议已开启：页面上方多了建议卡，安全次数方案也换成了青少年版，测量区有正常长度说明。"
+      :"总结会按这个年龄给你提醒。");renderApp();
   }else if(act==="clear-age"){
     state.settings.age=null;save();ui.ageMsg="年龄清除了，不填也能正常用。";renderApp();
   }else if(act==="measure-save"){
@@ -1066,7 +1176,8 @@ $("app-root").addEventListener("click",function(e){
     if(sameDay){sameDay.length=pm.length;sameDay.width=pm.width;sameDay.note=pm.note;
       ui.measureMsg="这天已经有一条，帮你更新成最新的了：长 "+fmtCm(pm.length)+"、宽 "+fmtCm(pm.width)+"。";}
     else{state.measurements.push({id:Date.now(),at:pm.at,length:pm.length,width:pm.width,note:pm.note});
-      ui.measureMsg="记下了：长 "+fmtCm(pm.length)+"、宽 "+fmtCm(pm.width)+"。曲线和总结已经更新，一周后再量下一次。";}
+      ui.measureMsg="记下了：长 "+fmtCm(pm.length)+"、宽 "+fmtCm(pm.width)+"。曲线和总结已经更新，"+
+        (state.settings.age!=null&&state.settings.age<18?"一两个月后再量下一次，别天天量。":"一周后再量下一次。");}
     save();renderApp();
   }else if(act==="measure-edit"){ui.editingMeasureId=id;ui.confirmDeleteMeasureId=null;renderApp();}
   else if(act==="measure-edit-cancel"){ui.editingMeasureId=null;renderApp();}
